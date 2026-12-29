@@ -1,0 +1,27 @@
+# Paddock Whispers task queue
+
+Worked through by the 15-minute scheduled task, top to bottom. Status tags:
+[todo], [in progress YYYY-MM-DD HH:MM UTC], [done YYYY-MM-DD: file(s) / commit], [blocked: reason].
+A run takes the first [todo] item (or an [in progress] item older than 60 minutes, which counts as abandoned).
+All articles and guides are drafts (draft: true) until Dominic says "approved". Never use the phrase "plain English".
+
+## Claude can do these without Dominic
+1. [todo] Guide: 2027 F1 calendar with UK start times (src/pages/guide-2027-calendar.html, draft). Only times published by F1 or a reliable source; mark any unconfirmed time "TBC".
+2. [todo] Guide: how to watch F1 in the UK in 2027 (TV and streaming options, what each includes, prices with sources and dates; draft).
+3. [todo] Guide: F1 for beginners (how a race weekend works, points, Sprints, key terms; draft).
+4. [todo] Guide: the 2027 grid, drivers and teams (draft; facts only, sourced).
+5. [todo] Guide: F1 rules explained (tyres, penalties, track limits, DRS or its 2026+ replacement; draft).
+6. [todo] Build: race-week page template, one page per 2027 race generated from src/data/races-2027.json (UK session times, TV, results placeholder).
+7. [todo] Build: driver ratings and "winners and losers" post templates (docs/templates/), plus a category page for each of News, Views, Gossip, Explained, Ratings.
+8. [todo] Content: two weeks of launch posts as drafts (car launch dates explained, season predictions, first "Silly Season" column with sourced, labelled rumours and likelihood ratings), dated from the launch week.
+9. [todo] Social starter pack in docs/social/: Instagram and Facebook bios, profile picture (icon-512.png), cover images in the fanzine style, and captions for the first two weeks.
+10. [todo] Build: predictions game, simple version (pick the top 3 each race; Cloudflare Worker plus KV storage design and code, not switched on).
+11. [todo] Guide: best-value sim racing set-ups for beginners (draft; affiliate links left as placeholders until programmes are joined).
+12. [todo] Site polish: About page, news index design, article page design with share image, related posts, and a check of mobile layout.
+
+## Waiting on Dominic (skip these; list them in the update)
+- Final logo: find a human illustrator for the fanzine logo (brief ready).
+- Create @paddockwhispers on Instagram and Facebook.
+- Cloudflare: hello@paddockwhispers.com email forwarding (needs Cloudflare access in his Chrome).
+- Brevo account or list for the newsletter.
+- Approve drafts and the launch.
