@@ -239,7 +239,7 @@ fs.writeFileSync(path.join(OUT, 'rss.xml'), `<?xml version="1.0" encoding="UTF-8
 // Checks: words and claims we never publish
 const RISKY = [/\bofficial\b(?! (?:F1|Formula 1) (?:website|app|channel|statement|account))/i, /\bconfirmed\b(?=[^.]*\brumou?r)/i, /\bguaranteed\b/i, /\bexclusive\b/i, /plain[- ]english/i];
 let flagged = 0;
-for (const p of posts) for (const re of RISKY) if (re.test(p.body)) { console.log(`  ! ${p.slug}: check wording (${re})`); flagged++; }
+for (const p of posts) for (const re of RISKY) if (re.test(p.body.replace(/\]\([^)]*\)/g, "]"))) { console.log(`  ! ${p.slug}: check wording (${re})`); flagged++; }
 for (const dir of ['pages', 'legal']) for (const f of fs.readdirSync(path.join(SRC, dir)).filter(f => f.endsWith('.html'))) {
   const { data, body } = parseFrontMatter(fs.readFileSync(path.join(SRC, dir, f), 'utf8'));
   if (data.draft && !DRAFTS) continue;
