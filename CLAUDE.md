@@ -10,6 +10,11 @@ Paddock Whispers (paddockwhispers.com) is Dominic Fahy's unofficial F1 fan site:
 - `src/site.json` `launched: false` keeps every page noindex. Switch to true only when Dominic approves launch.
 - Hosting: Cloudflare (Workers static assets, wrangler.jsonc), deploys on push to main.
 
+## Working style (Dominic, 29 December 2026)
+- When a task is finished, immediately start the next one from the 100-day plan ("Paddock Whispers: first 100 days, 80/20 plan") without waiting to be asked. Keep going task after task, giving Dominic a one-line update as each finishes.
+- Stop and ask only at the approval gates below, or when something needs Dominic himself (a sign-in, an account he must create, a choice only he can make, spending money). While waiting on him, move on to the next task that doesn't depend on his answer.
+- Approval gates still apply: drafts and gossip columns need his "approved", launch needs his approval, nothing is posted publicly or paid for without his say-so.
+
 ## Voice
 - Witty, warm and welcoming to new fans. Never use the phrase "plain English" or anything that talks down to readers. Cheeky, never cruel. No clickbait, no shouting.
 - UK spelling and UK start times.
