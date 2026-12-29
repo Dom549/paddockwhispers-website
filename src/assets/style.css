@@ -56,3 +56,19 @@ table.schedule{border-collapse:collapse;width:100%;font-size:15px;min-width:560p
 .schedule .tag{font-size:13px;margin-left:4px}
 .race-nav{margin-top:2em;font-weight:700}
 .cat-nav{font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:14px;margin:0 0 22px}
+.standfirst{font-size:20px;line-height:1.5;margin:0 0 .6em}
+a.tag{text-decoration:none}
+.share{margin-top:2em;padding-top:14px;border-top:2px dashed var(--ink);font-size:15px}
+.share a{margin:0 2px}
+.related{margin-top:48px}
+.related h2{margin-top:0}
+.featured{margin-bottom:26px}
+.featured .card a{display:grid;grid-template-columns:1.3fr 1fr;gap:0 6px;padding-bottom:0}
+.featured .card img{grid-row:span 4;margin:0;border-bottom:0;border-right:2px solid var(--ink);height:100%}
+.featured .card h3{font-size:30px;margin-top:6px}
+.featured .card .tag{margin-top:20px}
+.featured .card time{margin-bottom:18px}
+@media (max-width:720px){.featured .card a>:not(img){grid-column:auto}.featured .card a{display:block;padding-bottom:16px}.featured .card img{border-right:0;border-bottom:2px solid var(--ink);height:auto;margin-bottom:10px}.featured .card h3{font-size:24px}}
+.post img{max-width:100%;height:auto}
+.post ol,.post ul{padding-left:1.3em}
+.featured .card a>:not(img){grid-column:2}

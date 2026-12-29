@@ -17,7 +17,7 @@ The fanzine logo is final (approved by Dominic, 29 Dec 2026; no illustrator). Al
 9. [done 2026-12-29: docs/social/ (bios, captions, profile picture, Facebook cover, Instagram square), scripts/social-covers.js] Social starter pack in docs/social/: Instagram and Facebook bios, profile picture (icon-512.png), cover images in the fanzine style, and captions for the first two weeks.
 10. [done 2026-12-29: predictions/ (worker.js, README design, test.mjs, wrangler.example.jsonc), src/pages/predictions.html draft; not switched on] Build: predictions game, simple version (pick the top 3 each race; Cloudflare Worker plus KV storage design and code, not switched on).
 11. [done 2026-12-29: src/pages/guide-sim-racing-beginners.html (affiliate links and disclosure left as marked placeholders)] Guide: best-value sim racing set-ups for beginners (draft; affiliate links left as placeholders until programmes are joined).
-12. [in progress 2026-12-29 14:39 UTC] Site polish: About page, news index design, article page design with share image, related posts, and a check of mobile layout.
+12. [done 2026-12-29: About house rules, featured story on news index, article standfirst, share links, related posts, linked category tags; mobile checked at 390px with no overflow] Site polish: About page, news index design, article page design with share image, related posts, and a check of mobile layout.
 
 ## Waiting on Dominic (skip these; list them in the update)
 - Create @paddockwhispers on Instagram and Facebook.

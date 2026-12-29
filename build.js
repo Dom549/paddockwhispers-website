@@ -155,8 +155,14 @@ posts.sort((a, b) => (a.date < b.date ? 1 : -1));
 
 const card = p => `<article class="card"><a href="${p.url}">${p.og_image ? `<img src="${p.og_image}" alt="" loading="lazy">` : ''}<span class="tag">${esc(p.category || 'News')}</span><h3>${esc(p.title)}</h3><p>${esc(p.summary || '')}</p><time datetime="${p.date}">${fmtDate(p.date)}</time></a></article>`;
 
+const catUrl = c => `/category/${String(c || 'News').toLowerCase()}/`;
+const share = p => { const u = encodeURIComponent(base + p.url), t = encodeURIComponent(p.title);
+  return `<p class="share"><strong>Share:</strong> <a href="https://www.facebook.com/sharer/sharer.php?u=${u}" rel="noopener" target="_blank">Facebook</a> · <a href="https://x.com/intent/post?url=${u}&text=${t}" rel="noopener" target="_blank">X</a> · <a href="https://wa.me/?text=${t}%20${u}" rel="noopener" target="_blank">WhatsApp</a> · <a href="mailto:?subject=${t}&body=${u}">Email</a></p>`; };
+const related = p => { const same = posts.filter(q => q !== p && (q.category || 'News') === (p.category || 'News'));
+  const pick = [...same, ...posts.filter(q => q !== p && !same.includes(q))].slice(0, 3);
+  return pick.length ? `<section class="related"><h2>More from Paddock Whispers</h2><div class="grid">${pick.map(card).join('\n')}</div></section>` : ''; };
 for (const p of posts) {
-  const content = `<article class="post"><p class="tag">${esc(p.category || 'News')}</p><h1>${esc(p.title)}</h1><p class="meta">By the Paddock Whispers team · <time datetime="${p.date}">${fmtDate(p.date)}</time></p>${p.og_image ? `<img class="hero" src="${p.og_image}" alt="">` : ''}${markdown(p.body)}</article>`;
+  const content = `<article class="post"><p><a class="tag" href="${catUrl(p.category)}">${esc(p.category || 'News')}</a></p><h1>${esc(p.title)}</h1>${p.summary ? `<p class="standfirst">${esc(p.summary)}</p>` : ''}<p class="meta">By the Paddock Whispers team · <time datetime="${p.date}">${fmtDate(p.date)}</time></p>${p.og_image ? `<img class="hero" src="${p.og_image}" alt="">` : ''}${markdown(p.body)}${share(p)}</article>${related(p)}`;
   writeOut(p.url, render(content, p));
 }
 
@@ -229,7 +235,7 @@ for (const [cat, blurb] of Object.entries(CATEGORIES)) {
 const catNav = `<p class="cat-nav">${Object.keys(CATEGORIES).map(c => `<a href="/category/${c.toLowerCase()}/">${c}</a>`).join(' · ')}</p>`;
 
 // News index
-if (posts.length) writeOut('/news/', render(`<h1>Latest news and gossip</h1>${catNav}<div class="grid">${posts.map(card).join('\n')}</div>`, { title: 'Latest F1 news and gossip', url: '/news/' }));
+if (posts.length) writeOut('/news/', render(`<h1>Latest news and gossip</h1>${catNav}<div class="featured">${card(posts[0])}</div><div class="grid">${posts.slice(1).map(card).join('\n')}</div>`, { title: 'Latest F1 news and gossip', url: '/news/' }));
 
 // Sitemap and RSS
 const urls = [...pages.filter(p => !p.noindex && p.url !== '/404.html'), ...racePages, ...catPages, ...posts].map(p => `<url><loc>${base}${p.url}</loc>${p.date ? `<lastmod>${p.date}</lastmod>` : ''}</url>`);
