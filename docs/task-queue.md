@@ -11,7 +11,7 @@ The fanzine logo is final (approved by Dominic, 29 Dec 2026; no illustrator). Al
 3. [done 2026-12-29: src/pages/guide-f1-for-beginners.html] Guide: F1 for beginners (how a race weekend works, points, Sprints, key terms; draft).
 4. [done 2026-12-29: src/pages/guide-2027-grid.html] Guide: the 2027 grid, drivers and teams (draft; facts only, sourced).
 5. [done 2026-12-29: src/pages/guide-f1-rules-explained.html] Guide: F1 rules explained (tyres, penalties, track limits, DRS or its 2026+ replacement; draft).
-6. [in progress 2026-12-29 14:32 UTC] Build: race-week page template, one page per 2027 race generated from src/data/races-2027.json (UK session times, TV, results placeholder).
+6. [done 2026-12-29: race-week pages in build.js from src/data/races-2027.json, hidden until "published": true] Build: race-week page template, one page per 2027 race generated from src/data/races-2027.json (UK session times, TV, results placeholder).
 7. [todo] Build: driver ratings and "winners and losers" post templates (docs/templates/), plus a category page for each of News, Views, Gossip, Explained, Ratings.
 8. [todo] Content: two weeks of launch posts as drafts (car launch dates explained, season predictions, first "Silly Season" column with sourced, labelled rumours and likelihood ratings), dated from the launch week.
 9. [todo] Social starter pack in docs/social/: Instagram and Facebook bios, profile picture (icon-512.png), cover images in the fanzine style, and captions for the first two weeks.

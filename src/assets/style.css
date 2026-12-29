@@ -54,3 +54,4 @@ table.schedule{border-collapse:collapse;width:100%;font-size:15px;min-width:560p
 .schedule td{padding:7px 10px;border-top:1px solid rgba(0,0,0,.15);vertical-align:top}
 .schedule tr.sprint td{background:rgba(255,106,19,.08)}
 .schedule .tag{font-size:13px;margin-left:4px}
+.race-nav{margin-top:2em;font-weight:700}

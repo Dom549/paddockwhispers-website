@@ -173,11 +173,54 @@ for (const dir of ['pages', 'legal']) {
   }
 }
 
+// Race-week pages: one per race from src/data/races-<season>.json. Hidden until the file says "published": true (or --drafts).
+const DATA = path.join(SRC, 'data');
+const raceFiles = fs.existsSync(DATA) ? fs.readdirSync(DATA).filter(f => /^races-\d{4}\.json$/.test(f)) : [];
+const racePages = [];
+const ukLabel = { sprint_qualifying: 'Sprint Qualifying', sprint: 'Sprint', qualifying: 'Qualifying', race: 'Grand Prix' };
+for (const f of raceFiles) {
+  const season = JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8'));
+  if (!season.published && !DRAFTS) continue;
+  const yr = season.season;
+  const srcList = (season.sources || []).map(s => `<li><a href="${esc(s.url)}">${esc(s.name)}</a>, ${fmtDate(s.date)}</li>`).join('');
+  season.races.forEach((r, i) => {
+    const prev = season.races[i - 1], next = season.races[i + 1];
+    const url = `/races/${yr}/${r.slug}/`;
+    const rows = [['Practice', r.uk.practice || 'TBC'], ...['sprint_qualifying', 'sprint', 'qualifying', 'race'].filter(k => r.uk[k] !== null && r.uk[k] !== undefined).map(k => [ukLabel[k], r.uk[k] || 'TBC'])];
+    const result = r.result
+      ? `<ol>${r.result.map(x => `<li>${esc(x)}</li>`).join('')}</ol>${r.result_source ? `<p class="meta">Result source: <a href="${esc(r.result_source)}">${esc(r.result_source)}</a></p>` : ''}`
+      : '<p class="empty">Results will appear here after the race.</p>';
+    const content = `<div class="post race-week">
+<p class="tag">Race week · Round ${r.round} of ${season.races.length}${r.sprint ? ' · Sprint weekend' : ''}</p>
+<h1>${esc(r.name)} ${yr}</h1>
+<p class="meta">Race day: <time datetime="${r.race_date}">${fmtDate(r.race_date)}</time></p>
+<h2>When to watch (UK time)</h2>
+<div class="table-wrap"><table class="schedule"><thead><tr><th>Session</th><th>UK time</th></tr></thead><tbody>
+${rows.map(([a, b]) => `<tr><td><strong>${a}</strong></td><td>${esc(b)}</td></tr>`).join('\n')}
+</tbody></table></div>
+<p class="meta">${esc(season.note || '')}</p>
+<h2>Where to watch</h2>
+<p>${r.tv && r.tv !== 'TBC' ? esc(r.tv) : 'Live on Sky Sports F1 and NOW. Free-to-air highlights: channel TBC.'} See our <a href="/guides/how-to-watch-f1-uk-2027/">guide to watching F1 in the UK</a>.</p>
+<h2>Result</h2>
+${result}
+<p class="race-nav">${prev ? `<a href="/races/${yr}/${prev.slug}/">← ${esc(prev.name)}</a>` : ''}${prev && next ? ' · ' : ''}${next ? `<a href="/races/${yr}/${next.slug}/">${esc(next.name)} →</a>` : ''}</p>
+<h2>Sources</h2><ul>${srcList}</ul>
+</div>`;
+    const page = { title: `${r.name} ${yr}: UK times, TV and results`, description: `${r.name} ${yr} race week: session times in UK time, where to watch and the result.`, url };
+    writeOut(url, render(content, page));
+    racePages.push(page);
+  });
+  const idx = `<div class="post"><p class="tag">Race weeks</p><h1>The ${yr} season, race by race</h1><div class="table-wrap"><table class="schedule"><thead><tr><th>Rd</th><th>Grand Prix</th><th>Race (UK)</th></tr></thead><tbody>${season.races.map(r => `<tr><td>${r.round}</td><td><a href="/races/${yr}/${r.slug}/">${esc(r.name)}</a>${r.sprint ? ' <span class="tag">Sprint</span>' : ''}</td><td>${esc(r.uk.race || 'TBC')}</td></tr>`).join('')}</tbody></table></div></div>`;
+  const ip = { title: `${yr} F1 race weeks`, description: `Every ${yr} race week with UK times, TV and results.`, url: `/races/${yr}/` };
+  writeOut(ip.url, render(idx, ip));
+  racePages.push(ip);
+}
+
 // News index
 if (posts.length) writeOut('/news/', render(`<h1>Latest news and gossip</h1><div class="grid">${posts.map(card).join('\n')}</div>`, { title: 'Latest F1 news and gossip', url: '/news/' }));
 
 // Sitemap and RSS
-const urls = [...pages.filter(p => !p.noindex && p.url !== '/404.html'), ...posts].map(p => `<url><loc>${base}${p.url}</loc>${p.date ? `<lastmod>${p.date}</lastmod>` : ''}</url>`);
+const urls = [...pages.filter(p => !p.noindex && p.url !== '/404.html'), ...racePages, ...posts].map(p => `<url><loc>${base}${p.url}</loc>${p.date ? `<lastmod>${p.date}</lastmod>` : ''}</url>`);
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT, 'rss.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${esc(site.name)}</title><link>${base}/</link><description>${esc(site.tagline)}</description>\n${posts.slice(0, 30).map(p => `<item><title>${esc(p.title)}</title><link>${base}${p.url}</link><guid>${base}${p.url}</guid><pubDate>${rfcDate(p.date)}</pubDate><description>${esc(p.summary || '')}</description></item>`).join('\n')}\n</channel></rss>\n`);
 
@@ -190,4 +233,4 @@ for (const dir of ['pages', 'legal']) for (const f of fs.readdirSync(path.join(S
   if (data.draft && !DRAFTS) continue;
   for (const re of RISKY) if (re.test(body.replace(/<a [^>]*>/g, ''))) { console.log(`  ! ${dir}/${f}: check wording (${re})`); flagged++; }
 }
-console.log(`Built ${posts.length} posts and ${pages.length} pages into _site/${DRAFTS ? ' (with drafts)' : ''}. ${flagged ? flagged + ' wording flag(s).' : 'No wording flags.'}`);
+console.log(`Built ${posts.length} posts, ${pages.length} pages and ${racePages.length} race pages into _site/${DRAFTS ? ' (with drafts)' : ''}. ${flagged ? flagged + ' wording flag(s).' : 'No wording flags.'}`);

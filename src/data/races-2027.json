@@ -1,4 +1,5 @@
 {
+  "published": false,
   "season": 2027,
   "sources": [
     {
@@ -12,7 +13,7 @@
       "date": "2026-12-09"
     }
   ],
-  "note": "UK times converted from F1 local times (Europe/London). Qualifying and Sprint assumed on the day before the race. Practice and Sprint Qualifying TBC.",
+  "note": "UK times converted from the local start times published by Formula 1. Practice and Sprint Qualifying times TBC.",
   "testing": {
     "place": "Bahrain",
     "dates": "2027-02-24 to 2027-02-27"
