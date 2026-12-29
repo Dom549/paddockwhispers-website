@@ -6,7 +6,7 @@ A run takes the first [todo] item (or an [in progress] item older than 60 minute
 The fanzine logo is final (approved by Dominic, 29 Dec 2026; no illustrator). All articles and guides are drafts (draft: true) until Dominic says "approved". Never use the phrase "plain English".
 
 ## Claude can do these without Dominic
-1. [in progress 2026-12-29 14:22 UTC] Guide: 2027 F1 calendar with UK start times (src/pages/guide-2027-calendar.html, draft). Only times published by F1 or a reliable source; mark any unconfirmed time "TBC".
+1. [done 2026-12-29: src/pages/guide-2027-calendar.html, src/data/races-2027.json, table styles, build check now covers pages] Guide: 2027 F1 calendar with UK start times (src/pages/guide-2027-calendar.html, draft). Only times published by F1 or a reliable source; mark any unconfirmed time "TBC".
 2. [todo] Guide: how to watch F1 in the UK in 2027 (TV and streaming options, what each includes, prices with sources and dates; draft).
 3. [todo] Guide: F1 for beginners (how a race weekend works, points, Sprints, key terms; draft).
 4. [todo] Guide: the 2027 grid, drivers and teams (draft; facts only, sourced).

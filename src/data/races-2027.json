@@ -1,0 +1,574 @@
+{
+  "season": 2027,
+  "sources": [
+    {
+      "name": "Formula 1: calendar",
+      "url": "https://www.formula1.com/en/latest/article/formula1-reveals-calendar-for-2027-season-with-10-sprint-events.5J8ePLyjRuMyWEIDNUKgY4",
+      "date": "2026-09-16"
+    },
+    {
+      "name": "Formula 1: start times",
+      "url": "https://www.formula1.com/en/latest/article/official-grand-prix-start-times-for-2027-f1-season-confirmed.1rQfmyNMmlfKoSXqRXuP6G",
+      "date": "2026-12-09"
+    }
+  ],
+  "note": "UK times converted from F1 local times (Europe/London). Qualifying and Sprint assumed on the day before the race. Practice and Sprint Qualifying TBC.",
+  "testing": {
+    "place": "Bahrain",
+    "dates": "2027-02-24 to 2027-02-27"
+  },
+  "races": [
+    {
+      "round": 1,
+      "slug": "bahrain",
+      "name": "Bahrain Grand Prix",
+      "country": "Bahrain",
+      "timezone": "Asia/Bahrain",
+      "race_date": "2027-03-14",
+      "sprint": true,
+      "local": {
+        "sprint": "1500",
+        "quali": "1900",
+        "race": "1800"
+      },
+      "uk": {
+        "sprint": "Sat 13 Mar, 12:00",
+        "qualifying": "Sat 13 Mar, 16:00",
+        "race": "Sun 14 Mar, 15:00",
+        "practice": "TBC",
+        "sprint_qualifying": "TBC"
+      },
+      "tv": "TBC",
+      "result": null
+    },
+    {
+      "round": 2,
+      "slug": "saudi-arabia",
+      "name": "Saudi Arabian Grand Prix",
+      "country": "Saudi Arabia",
+      "timezone": "Asia/Riyadh",
+      "race_date": "2027-03-21",
+      "sprint": false,
+      "local": {
+        "sprint": null,
+        "quali": "2000",
+        "race": "2100"
+      },
+      "uk": {
+        "sprint": null,
+        "qualifying": "Sat 20 Mar, 17:00",
+        "race": "Sun 21 Mar, 18:00",
+        "practice": "TBC",
+        "sprint_qualifying": null
+      },
+      "tv": "TBC",
+      "result": null
+    },
+    {
+      "round": 3,
+      "slug": "australia",
+      "name": "Australian Grand Prix",
+      "country": "Australia",
+      "timezone": "Australia/Melbourne",
+      "race_date": "2027-04-04",
+      "sprint": true,
+      "local": {
+        "sprint": "1200",
+        "quali": "1600",
+        "race": "1500"
+      },
+      "uk": {
+        "sprint": "Sat 3 Apr, 02:00",
+        "qualifying": "Sat 3 Apr, 06:00",
+        "race": "Sun 4 Apr, 06:00",
+        "practice": "TBC",
+        "sprint_qualifying": "TBC"
+      },
+      "tv": "TBC",
+      "result": null
+    },
+    {
+      "round": 4,
+      "slug": "japan",
+      "name": "Japanese Grand Prix",
+      "country": "Japan",
+      "timezone": "Asia/Tokyo",
+      "race_date": "2027-04-11",
+      "sprint": true,
+      "local": {
+        "sprint": "1100",
+        "quali": "1500",
+        "race": "1500"
+      },
+      "uk": {
+        "sprint": "Sat 10 Apr, 03:00",
+        "qualifying": "Sat 10 Apr, 07:00",
+        "race": "Sun 11 Apr, 07:00",
+        "practice": "TBC",
+        "sprint_qualifying": "TBC"
+      },
+      "tv": "TBC",
+      "result": null
+    },
+    {
+      "round": 5,
+      "slug": "china",
+      "name": "Chinese Grand Prix",
+      "country": "China",
+      "timezone": "Asia/Shanghai",
+      "race_date": "2027-04-18",
+      "sprint": false,
+      "local": {
+        "sprint": null,
+        "quali": "1600",
+        "race": "1500"
+      },
+      "uk": {
+        "sprint": null,
+        "qualifying": "Sat 17 Apr, 09:00",
+        "race": "Sun 18 Apr, 08:00",
+        "practice": "TBC",
+        "sprint_qualifying": null
+      },
+      "tv": "TBC",
+      "result": null
+    },
+    {
+      "round": 6,
+      "slug": "miami",
+      "name": "Miami Grand Prix",
+      "country": "Miami",
+      "timezone": "America/New_York",
+      "race_date": "2027-05-02",
+      "sprint": false,
+      "local": {
+        "sprint": null,
+        "quali": "1600",
+        "race": "1600"
+      },
+      "uk": {
+        "sprint": null,
+        "qualifying": "Sat 1 May, 21:00",
+        "race": "Sun 2 May, 21:00",
+        "practice": "TBC",
+        "sprint_qualifying": null
+      },
+      "tv": "TBC",
+      "result": null
+    },
+    {
+      "round": 7,
+      "slug": "canada",
+      "name": "Canadian Grand Prix",
+      "country": "Canada",
+      "timezone": "America/Toronto",
+      "race_date": "2027-05-23",
+      "sprint": true,
+      "local": {
+        "sprint": "1200",
+        "quali": "1600",
+        "race": "1500"
+      },
+      "uk": {
+        "sprint": "Sat 22 May, 17:00",
+        "qualifying": "Sat 22 May, 21:00",
+        "race": "Sun 23 May, 20:00",
+        "practice": "TBC",
+        "sprint_qualifying": "TBC"
+      },
+      "tv": "TBC",
+      "result": null
+    },
+    {
+      "round": 8,
+      "slug": "monaco",
+      "name": "Monaco Grand Prix",
+      "country": "Monaco",
+      "timezone": "Europe/Monaco",
+      "race_date": "2027-06-06",
+      "sprint": true,
+      "local": {
+        "sprint": "1200",
+        "quali": "1600",
+        "race": "1500"
+      },
+      "uk": {
+        "sprint": "Sat 5 Jun, 11:00",
+        "qualifying": "Sat 5 Jun, 15:00",
+        "race": "Sun 6 Jun, 14:00",
+        "practice": "TBC",
+        "sprint_qualifying": "TBC"
+      },
+      "tv": "TBC",
+      "result": null
+    },
+    {
+      "round": 9,
+      "slug": "portugal",
+      "name": "Portuguese Grand Prix",
+      "country": "Portugal",
+      "timezone": "Europe/Lisbon",
+      "race_date": "2027-06-20",
+      "sprint": false,
+      "local": {
+        "sprint": null,
+        "quali": "1600",
+        "race": "1500"
+      },
+      "uk": {
+        "sprint": null,
+        "qualifying": "Sat 19 Jun, 16:00",
+        "race": "Sun 20 Jun, 15:00",
+        "practice": "TBC",
+        "sprint_qualifying": null
+      },
+      "tv": "TBC",
+      "result": null
+    },
+    {
+      "round": 10,
+      "slug": "great-britain",
+      "name": "British Grand Prix",
+      "country": "Great Britain",
+      "timezone": "Europe/London",
+      "race_date": "2027-07-04",
+      "sprint": true,
+      "local": {
+        "sprint": "1200",
+        "quali": "1600",
+        "race": "1500"
+      },
+      "uk": {
+        "sprint": "Sat 3 Jul, 12:00",
+        "qualifying": "Sat 3 Jul, 16:00",
+        "race": "Sun 4 Jul, 15:00",
+        "practice": "TBC",
+        "sprint_qualifying": "TBC"
+      },
+      "tv": "TBC",
+      "result": null
+    },
+    {
+      "round": 11,
+      "slug": "austria",
+      "name": "Austrian Grand Prix",
+      "country": "Austria",
+      "timezone": "Europe/Vienna",
+      "race_date": "2027-07-11",
+      "sprint": false,
+      "local": {
+        "sprint": null,
+        "quali": "1600",
+        "race": "1500"
+      },
+      "uk": {
+        "sprint": null,
+        "qualifying": "Sat 10 Jul, 15:00",
+        "race": "Sun 11 Jul, 14:00",
+        "practice": "TBC",
+        "sprint_qualifying": null
+      },
+      "tv": "TBC",
+      "result": null
+    },
+    {
+      "round": 12,
+      "slug": "belgium",
+      "name": "Belgian Grand Prix",
+      "country": "Belgium",
+      "timezone": "Europe/Brussels",
+      "race_date": "2027-07-25",
+      "sprint": false,
+      "local": {
+        "sprint": null,
+        "quali": "1600",
+        "race": "1500"
+      },
+      "uk": {
+        "sprint": null,
+        "qualifying": "Sat 24 Jul, 15:00",
+        "race": "Sun 25 Jul, 14:00",
+        "practice": "TBC",
+        "sprint_qualifying": null
+      },
+      "tv": "TBC",
+      "result": null
+    },
+    {
+      "round": 13,
+      "slug": "hungary",
+      "name": "Hungarian Grand Prix",
+      "country": "Hungary",
+      "timezone": "Europe/Budapest",
+      "race_date": "2027-08-01",
+      "sprint": false,
+      "local": {
+        "sprint": null,
+        "quali": "1600",
+        "race": "1500"
+      },
+      "uk": {
+        "sprint": null,
+        "qualifying": "Sat 31 Jul, 15:00",
+        "race": "Sun 1 Aug, 14:00",
+        "practice": "TBC",
+        "sprint_qualifying": null
+      },
+      "tv": "TBC",
+      "result": null
+    },
+    {
+      "round": 14,
+      "slug": "italy",
+      "name": "Italian Grand Prix",
+      "country": "Italy",
+      "timezone": "Europe/Rome",
+      "race_date": "2027-09-05",
+      "sprint": true,
+      "local": {
+        "sprint": "1200",
+        "quali": "1600",
+        "race": "1500"
+      },
+      "uk": {
+        "sprint": "Sat 4 Sept, 11:00",
+        "qualifying": "Sat 4 Sept, 15:00",
+        "race": "Sun 5 Sept, 14:00",
+        "practice": "TBC",
+        "sprint_qualifying": "TBC"
+      },
+      "tv": "TBC",
+      "result": null
+    },
+    {
+      "round": 15,
+      "slug": "spain",
+      "name": "Spanish Grand Prix",
+      "country": "Spain",
+      "timezone": "Europe/Madrid",
+      "race_date": "2027-09-12",
+      "sprint": false,
+      "local": {
+        "sprint": null,
+        "quali": "1600",
+        "race": "1500"
+      },
+      "uk": {
+        "sprint": null,
+        "qualifying": "Sat 11 Sept, 15:00",
+        "race": "Sun 12 Sept, 14:00",
+        "practice": "TBC",
+        "sprint_qualifying": null
+      },
+      "tv": "TBC",
+      "result": null
+    },
+    {
+      "round": 16,
+      "slug": "azerbaijan",
+      "name": "Azerbaijan Grand Prix",
+      "country": "Azerbaijan",
+      "timezone": "Asia/Baku",
+      "race_date": "2027-09-26",
+      "sprint": false,
+      "local": {
+        "sprint": null,
+        "quali": "1600",
+        "race": "1500"
+      },
+      "uk": {
+        "sprint": null,
+        "qualifying": "Sat 25 Sept, 13:00",
+        "race": "Sun 26 Sept, 12:00",
+        "practice": "TBC",
+        "sprint_qualifying": null
+      },
+      "tv": "TBC",
+      "result": null
+    },
+    {
+      "round": 17,
+      "slug": "turkiye",
+      "name": "Turkish Grand Prix",
+      "country": "Türkiye",
+      "timezone": "Europe/Istanbul",
+      "race_date": "2027-10-03",
+      "sprint": false,
+      "local": {
+        "sprint": null,
+        "quali": "1600",
+        "race": "1500"
+      },
+      "uk": {
+        "sprint": null,
+        "qualifying": "Sat 2 Oct, 14:00",
+        "race": "Sun 3 Oct, 13:00",
+        "practice": "TBC",
+        "sprint_qualifying": null
+      },
+      "tv": "TBC",
+      "result": null
+    },
+    {
+      "round": 18,
+      "slug": "singapore",
+      "name": "Singapore Grand Prix",
+      "country": "Singapore",
+      "timezone": "Asia/Singapore",
+      "race_date": "2027-10-10",
+      "sprint": false,
+      "local": {
+        "sprint": null,
+        "quali": "2100",
+        "race": "2000"
+      },
+      "uk": {
+        "sprint": null,
+        "qualifying": "Sat 9 Oct, 14:00",
+        "race": "Sun 10 Oct, 13:00",
+        "practice": "TBC",
+        "sprint_qualifying": null
+      },
+      "tv": "TBC",
+      "result": null
+    },
+    {
+      "round": 19,
+      "slug": "united-states",
+      "name": "United States Grand Prix",
+      "country": "United States",
+      "timezone": "America/Chicago",
+      "race_date": "2027-10-24",
+      "sprint": false,
+      "local": {
+        "sprint": null,
+        "quali": "1600",
+        "race": "1500"
+      },
+      "uk": {
+        "sprint": null,
+        "qualifying": "Sat 23 Oct, 22:00",
+        "race": "Sun 24 Oct, 21:00",
+        "practice": "TBC",
+        "sprint_qualifying": null
+      },
+      "tv": "TBC",
+      "result": null
+    },
+    {
+      "round": 20,
+      "slug": "mexico-city",
+      "name": "Mexico City Grand Prix",
+      "country": "Mexico City",
+      "timezone": "America/Mexico_City",
+      "race_date": "2027-10-31",
+      "sprint": false,
+      "local": {
+        "sprint": null,
+        "quali": "1500",
+        "race": "1400"
+      },
+      "uk": {
+        "sprint": null,
+        "qualifying": "Sat 30 Oct, 22:00",
+        "race": "Sun 31 Oct, 20:00",
+        "practice": "TBC",
+        "sprint_qualifying": null
+      },
+      "tv": "TBC",
+      "result": null
+    },
+    {
+      "round": 21,
+      "slug": "sao-paulo",
+      "name": "São Paulo Grand Prix",
+      "country": "São Paulo",
+      "timezone": "America/Sao_Paulo",
+      "race_date": "2027-11-07",
+      "sprint": true,
+      "local": {
+        "sprint": "1100",
+        "quali": "1500",
+        "race": "1400"
+      },
+      "uk": {
+        "sprint": "Sat 6 Nov, 14:00",
+        "qualifying": "Sat 6 Nov, 18:00",
+        "race": "Sun 7 Nov, 17:00",
+        "practice": "TBC",
+        "sprint_qualifying": "TBC"
+      },
+      "tv": "TBC",
+      "result": null
+    },
+    {
+      "round": 22,
+      "slug": "las-vegas",
+      "name": "Las Vegas Grand Prix",
+      "country": "Las Vegas",
+      "timezone": "America/Los_Angeles",
+      "race_date": "2027-11-20",
+      "sprint": false,
+      "local": {
+        "sprint": null,
+        "quali": "2000",
+        "race": "2000"
+      },
+      "uk": {
+        "sprint": null,
+        "qualifying": "Sat 20 Nov, 04:00",
+        "race": "Sun 21 Nov, 04:00",
+        "practice": "TBC",
+        "sprint_qualifying": null
+      },
+      "tv": "TBC",
+      "result": null
+    },
+    {
+      "round": 23,
+      "slug": "qatar",
+      "name": "Qatar Grand Prix",
+      "country": "Qatar",
+      "timezone": "Asia/Qatar",
+      "race_date": "2027-12-05",
+      "sprint": true,
+      "local": {
+        "sprint": "1700",
+        "quali": "2100",
+        "race": "1900"
+      },
+      "uk": {
+        "sprint": "Sat 4 Dec, 14:00",
+        "qualifying": "Sat 4 Dec, 18:00",
+        "race": "Sun 5 Dec, 16:00",
+        "practice": "TBC",
+        "sprint_qualifying": "TBC"
+      },
+      "tv": "TBC",
+      "result": null
+    },
+    {
+      "round": 24,
+      "slug": "abu-dhabi",
+      "name": "Abu Dhabi Grand Prix",
+      "country": "Abu Dhabi",
+      "timezone": "Asia/Dubai",
+      "race_date": "2027-12-12",
+      "sprint": true,
+      "local": {
+        "sprint": "1400",
+        "quali": "1800",
+        "race": "1700"
+      },
+      "uk": {
+        "sprint": "Sat 11 Dec, 10:00",
+        "qualifying": "Sat 11 Dec, 14:00",
+        "race": "Sun 12 Dec, 13:00",
+        "practice": "TBC",
+        "sprint_qualifying": "TBC"
+      },
+      "tv": "TBC",
+      "result": null
+    }
+  ]
+}
