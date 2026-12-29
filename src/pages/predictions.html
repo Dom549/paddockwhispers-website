@@ -1,0 +1,37 @@
+---
+url: /predictions/
+title: Predictions: pick the podium
+description: Pick the top three for every Grand Prix and see how you stack up. Free, just for fun.
+draft: true
+---
+<div class="post">
+<p class="tag">Chat</p>
+<h1>Pick the podium</h1>
+<p>Pick the top three for each Grand Prix before qualifying starts. Three points for a driver in the right place, one for a podium driver in the wrong place, and two bonus points for a perfect podium. Free to play, no prizes, just bragging rights.</p>
+<div id="game"><p class="empty">The predictions game opens before the season starts. Watch this space.</p></div>
+<h2>Leaderboard</h2>
+<div id="board"><p class="empty">No results yet.</p></div>
+</div>
+<script>
+(async () => {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let info; try { const r = await fetch('/api/predictions/races'); if (!r.ok) return; info = await r.json(); } catch { return; }
+  const next = info.races.find(r => r.open); if (!next) { $('game').innerHTML = '<p class="empty">No races open for picks right now.</p>'; return; }
+  const mine = await (await fetch('/api/predictions/mine?round=' + next.round)).json();
+  const opts = info.drivers.map(d => `<option>${esc(d)}</option>`).join('');
+  const closes = new Date(next.closes).toLocaleString('en-GB', { timeZone: 'Europe/London', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  $('game').innerHTML = (mine.player ? '' : '<p><label>Your display name <input id="nm" maxlength="24"></label></p>') +
+    `<h2>${esc(next.name)}</h2><p class="meta">Picks close ${closes} UK time</p>` +
+    ['p1', 'p2', 'p3'].map((k, i) => `<p><label>${['1st', '2nd', '3rd'][i]} <select id="${k}">${opts}</select></label></p>`).join('') +
+    '<p><button id="go">Save my picks</button> <span id="msg"></span></p>';
+  if (mine.pick) for (const k of ['p1', 'p2', 'p3']) $(k).value = mine.pick[k];
+  $('go').onclick = async () => {
+    if (!mine.player) { const j = await fetch('/api/predictions/join', { method: 'POST', body: JSON.stringify({ name: $('nm').value }) }); if (!j.ok) { $('msg').textContent = (await j.json()).error; return; } mine.player = true; }
+    const r = await fetch('/api/predictions/pick', { method: 'POST', body: JSON.stringify({ round: next.round, p1: $('p1').value, p2: $('p2').value, p3: $('p3').value }) });
+    $('msg').textContent = r.ok ? 'Saved. Good luck!' : (await r.json()).error;
+  };
+  const lb = await (await fetch('/api/predictions/leaderboard')).json();
+  if (lb.rows.length) $('board').innerHTML = '<div class="table-wrap"><table class="schedule"><thead><tr><th>#</th><th>Player</th><th>Points</th><th>Races</th></tr></thead><tbody>' + lb.rows.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.name)}</td><td>${r.points}</td><td>${r.races}</td></tr>`).join('') + '</tbody></table></div>';
+})();
+</script>

@@ -1,0 +1,24 @@
+// Quick checks for the scoring and the Worker with an in-memory KV. Run: node predictions/test.mjs
+import assert from 'node:assert';
+import { readFileSync } from 'node:fs';
+const src = readFileSync(new URL('./worker.js', import.meta.url), 'utf8').replace(/^import races from .*$/m, '');
+const races = JSON.parse(readFileSync(new URL('../src/data/races-2027.json', import.meta.url), 'utf8'));
+const mod = await import('data:text/javascript;base64,' + Buffer.from(`const races = ${JSON.stringify(races)};\n` + src).toString('base64'));
+const { score } = mod; const worker = mod.default;
+assert.equal(score({ p1: 'A', p2: 'B', p3: 'C' }, { p1: 'A', p2: 'B', p3: 'C' }), 11);
+assert.equal(score({ p1: 'B', p2: 'A', p3: 'C' }, { p1: 'A', p2: 'B', p3: 'C' }), 5);
+assert.equal(score({ p1: 'X', p2: 'Y', p3: 'Z' }, { p1: 'A', p2: 'B', p3: 'C' }), 0);
+const store = new Map();
+const KV = { get: async k => store.get(k) ?? null, put: async (k, v) => void store.set(k, v), list: async ({ prefix }) => ({ keys: [...store.keys()].filter(k => k.startsWith(prefix)).map(name => ({ name })), list_complete: true }) };
+const env = { PREDICTIONS: KV, GAME_OPEN: 'true', ADMIN_TOKEN: 't0ken' };
+const call = (path, body, headers = {}) => worker.fetch(new Request('https://x' + path, body ? { method: 'POST', body: JSON.stringify(body), headers } : { headers }), env);
+assert.equal((await worker.fetch(new Request('https://x/api/predictions/races'), { ...env, GAME_OPEN: 'false' })).status, 503);
+const j = await call('/api/predictions/join', { name: 'Dom' }); const cookie = j.headers.get('set-cookie').split(';')[0];
+const last = races.races.at(-1).round;
+assert.equal((await call('/api/predictions/pick', { round: last, p1: 'Norris', p2: 'Norris', p3: 'Leclerc' }, { cookie })).status, 400);
+assert.equal((await call('/api/predictions/pick', { round: last, p1: 'Norris', p2: 'Verstappen', p3: 'Leclerc' }, { cookie })).status, 200);
+assert.equal((await call('/api/predictions/result', { round: last, p1: 'Norris', p2: 'Leclerc', p3: 'Verstappen' })).status, 403);
+assert.equal((await call('/api/predictions/result', { round: last, p1: 'Norris', p2: 'Leclerc', p3: 'Verstappen' }, { authorization: 'Bearer t0ken' })).status, 200);
+const lb = await (await call('/api/predictions/leaderboard')).json();
+assert.deepEqual(lb.rows, [{ name: 'Dom', points: 5, races: 1 }]);
+console.log('All prediction checks passed.');
