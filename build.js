@@ -182,7 +182,7 @@ fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="U
 fs.writeFileSync(path.join(OUT, 'rss.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${esc(site.name)}</title><link>${base}/</link><description>${esc(site.tagline)}</description>\n${posts.slice(0, 30).map(p => `<item><title>${esc(p.title)}</title><link>${base}${p.url}</link><guid>${base}${p.url}</guid><pubDate>${rfcDate(p.date)}</pubDate><description>${esc(p.summary || '')}</description></item>`).join('\n')}\n</channel></rss>\n`);
 
 // Checks: words and claims we never publish
-const RISKY = [/\bofficial\b(?! (?:F1|Formula 1) (?:website|app|channel|statement|account))/i, /\bconfirmed\b(?=[^.]*\brumou?r)/i, /\bguaranteed\b/i, /\bexclusive\b/i];
+const RISKY = [/\bofficial\b(?! (?:F1|Formula 1) (?:website|app|channel|statement|account))/i, /\bconfirmed\b(?=[^.]*\brumou?r)/i, /\bguaranteed\b/i, /\bexclusive\b/i, /plain[- ]english/i];
 let flagged = 0;
 for (const p of posts) for (const re of RISKY) if (re.test(p.body)) { console.log(`  ! ${p.slug}: check wording (${re})`); flagged++; }
 console.log(`Built ${posts.length} posts and ${pages.length} pages into _site/${DRAFTS ? ' (with drafts)' : ''}. ${flagged ? flagged + ' wording flag(s).' : 'No wording flags.'}`);
