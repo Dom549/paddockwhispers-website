@@ -1,0 +1,27 @@
+# Notes for Claude: Paddock Whispers website
+
+Paddock Whispers (paddockwhispers.com) is Dominic Fahy's unofficial F1 fan site: news, views, chat and gossip, funded by ads, across the web, Instagram and Facebook. The plan lives in the Claude Doc "F1 news and gossip site: plan to become a leading income-generating player"; the project folder is Documents\Claude\Paddock Whispers on Dominic's PC.
+
+## Build and publish
+- `node build.js` builds into _site/ (`--drafts` includes drafts). Fix anything it flags.
+- Articles: `src/posts/YYYY-MM-DD-slug.md` with front matter: title, summary, category (News, Views, Gossip, Explained, Ratings), og_image, draft.
+- New articles start `draft: true` and go live only after Dominic says "approved" (for the first month; review later).
+- Future-dated posts are hidden until their date; a GitHub Action rebuilds each morning.
+- `src/site.json` `launched: false` keeps every page noindex. Switch to true only when Dominic approves launch.
+- Hosting: Cloudflare (Workers static assets, wrangler.jsonc), deploys on push to main.
+
+## Voice
+- Witty, warm, plain English, welcoming to new fans. Cheeky, never cruel. No clickbait, no shouting.
+- UK spelling and UK start times.
+
+## Rules that are never broken
+- "F1" and "Formula 1" only to report and inform, never as our brand or logo. Keep the unofficial footer on every page.
+- No race photos, TV stills or footage unless licensed. Use our own cartoons and graphics, or embed official social posts.
+- Driver caricatures are fine in editorial and satire; never use a real driver's likeness on merchandise, ads or prints.
+- Every rumour names its source ("reported by..."), is labelled as a rumour, and gets a likelihood rating. Never present a rumour as fact.
+- Nothing about drivers' or anyone's private lives, health, families or relationships. Nothing defamatory, nothing we can't stand behind.
+- Never invent quotes. Quotes must come from a named, linkable source.
+- Every gossip column is approved by Dominic before publishing.
+- No gambling ads or betting links.
+- Corrections: fix fast and add a dated note when meaning changes.
+- Post only as the Paddock Whispers brand accounts, never Dominic's personal profiles. No paid boosts without his say-so.

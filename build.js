@@ -1,0 +1,188 @@
+#!/usr/bin/env node
+/*
+  Paddock Whispers site builder. No installs needed, just Node.js.
+
+    node build.js            Build the live site into _site/ (drafts and future-dated posts left out)
+    node build.js --drafts   Build including drafts (for previewing)
+
+  Content lives in src/:
+    src/site.json   Name, web address, launch switch
+    src/layout.html The page template
+    src/pages/      Main pages (HTML with a short settings block at the top)
+    src/legal/      Legal pages (same format)
+    src/posts/      Articles, one Markdown (.md) file each, named YYYY-MM-DD-slug.md
+    src/assets/     CSS, logo, favicons, share images
+*/
+'use strict';
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = __dirname;
+const SRC = path.join(ROOT, 'src');
+const OUT = path.join(ROOT, '_site');
+const DRAFTS = process.argv.includes('--drafts');
+const TODAY = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/London' });
+
+const site = JSON.parse(fs.readFileSync(path.join(SRC, 'site.json'), 'utf8'));
+const layout = fs.readFileSync(path.join(SRC, 'layout.html'), 'utf8');
+const base = site.url.replace(/\/$/, '');
+
+/* ---------- helpers ---------- */
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+function parseFrontMatter(text) {
+  const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+  if (!m) return { data: {}, body: text };
+  const data = {};
+  for (const line of m[1].split(/\r?\n/)) {
+    const kv = line.match(/^([A-Za-z_]+)\s*:\s*(.*)$/);
+    if (!kv) continue;
+    let v = kv[2].trim().replace(/^["'](.*)["']$/, '$1');
+    if (v === 'true') v = true; else if (v === 'false') v = false;
+    data[kv[1]] = v;
+  }
+  return { data, body: m[2] };
+}
+
+function inline(s) {
+  let out = esc(s);
+  out = out.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => `<a href="${u}">${t}</a>`);
+  out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  out = out.replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>');
+  return out;
+}
+
+// Small Markdown converter: headings, paragraphs, lists, quotes, bold, italic, links; raw HTML lines pass through.
+function markdown(md) {
+  const lines = md.replace(/\r\n/g, '\n').split('\n');
+  const html = [];
+  let para = [], list = null, quote = [];
+  const flushPara = () => { if (para.length) { html.push(`<p>${inline(para.join(' '))}</p>`); para = []; } };
+  const flushList = () => { if (list) { html.push(`<${list.type}>${list.items.map(i => `<li>${inline(i)}</li>`).join('')}</${list.type}>`); list = null; } };
+  const flushQuote = () => { if (quote.length) { html.push(`<blockquote><p>${inline(quote.join(' '))}</p></blockquote>`); quote = []; } };
+  const flushAll = () => { flushPara(); flushList(); flushQuote(); };
+  for (const raw of lines) {
+    const line = raw.trimEnd();
+    let m;
+    if (!line.trim()) { flushAll(); continue; }
+    if ((m = line.match(/^(#{2,4})\s+(.*)$/))) { flushAll(); const n = m[1].length; html.push(`<h${n}>${inline(m[2])}</h${n}>`); continue; }
+    if ((m = line.match(/^\s*[-*]\s+(.*)$/))) { flushPara(); flushQuote(); if (!list || list.type !== 'ul') { flushList(); list = { type: 'ul', items: [] }; } list.items.push(m[1]); continue; }
+    if ((m = line.match(/^\s*\d+[.)]\s+(.*)$/))) { flushPara(); flushQuote(); if (!list || list.type !== 'ol') { flushList(); list = { type: 'ol', items: [] }; } list.items.push(m[1]); continue; }
+    if ((m = line.match(/^>\s?(.*)$/))) { flushPara(); flushList(); quote.push(m[1]); continue; }
+    if (/^<\/?[a-z]/i.test(line.trim())) { flushAll(); html.push(line); continue; }
+    flushList(); flushQuote();
+    para.push(line.trim());
+  }
+  flushAll();
+  return html.join('\n');
+}
+
+const fmtDate = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const rfcDate = d => new Date(d + 'T09:00:00Z').toUTCString();
+
+function writeOut(urlPath, html) {
+  const file = urlPath.endsWith('/') ? path.join(OUT, urlPath, 'index.html') : path.join(OUT, urlPath);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, html);
+}
+
+function copyDir(from, to) {
+  if (!fs.existsSync(from)) return;
+  fs.mkdirSync(to, { recursive: true });
+  for (const f of fs.readdirSync(from)) {
+    const a = path.join(from, f), b = path.join(to, f);
+    if (fs.statSync(a).isDirectory()) copyDir(a, b); else fs.copyFileSync(a, b);
+  }
+}
+
+/* ---------- page wrapper ---------- */
+function render(content, page) {
+  const title = page.seo_title || (page.url === '/' ? `${site.name}: ${site.tagline}` : `${page.title} | ${site.name}`);
+  const desc = page.description || page.summary || site.tagline;
+  const img = base + (page.og_image || '/assets/share-default.png');
+  const noindex = !site.launched || page.noindex;
+  const ld = [];
+  if (page.url === '/') {
+    ld.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: base + '/' });
+    ld.push({ '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: base + '/', logo: base + '/assets/icon-512.png', sameAs: Object.values(site.social || {}) });
+  }
+  if (page.type === 'article') {
+    ld.push({ '@context': 'https://schema.org', '@type': 'NewsArticle', headline: page.title, description: desc, datePublished: page.date,
+      image: [img], author: { '@type': 'Organization', name: site.name, url: base + '/about/' },
+      publisher: { '@type': 'Organization', name: site.name, logo: { '@type': 'ImageObject', url: base + '/assets/icon-512.png' } },
+      mainEntityOfPage: base + page.url });
+  }
+  const head = [
+    `<title>${esc(title)}</title>`,
+    `<meta name="description" content="${esc(desc)}">`,
+    `<link rel="canonical" href="${base}${page.url}">`,
+    noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" content="max-image-preview:large">',
+    `<meta property="og:site_name" content="${esc(site.name)}">`,
+    `<meta property="og:title" content="${esc(page.title || title)}">`,
+    `<meta property="og:description" content="${esc(desc)}">`,
+    `<meta property="og:type" content="${page.type === 'article' ? 'article' : 'website'}">`,
+    `<meta property="og:url" content="${base}${page.url}">`,
+    `<meta property="og:image" content="${img}">`,
+    '<meta name="twitter:card" content="summary_large_image">',
+    ...ld.map(b => `<script type="application/ld+json">${JSON.stringify(b)}</script>`),
+  ].join('\n');
+  return layout
+    .replace('{{head}}', head)
+    .replace('{{content}}', content)
+    .replace(/{{year}}/g, String(new Date().getFullYear()))
+    .replace(/{{site_name}}/g, esc(site.name))
+    .replace(/{{tagline}}/g, esc(site.tagline));
+}
+
+/* ---------- build ---------- */
+fs.rmSync(OUT, { recursive: true, force: true });
+fs.mkdirSync(OUT, { recursive: true });
+copyDir(path.join(SRC, 'assets'), path.join(OUT, 'assets'));
+for (const f of ['robots.txt']) if (fs.existsSync(path.join(SRC, f))) fs.copyFileSync(path.join(SRC, f), path.join(OUT, f));
+
+// Posts
+const posts = [];
+for (const f of fs.readdirSync(path.join(SRC, 'posts')).filter(f => f.endsWith('.md')).sort()) {
+  const { data, body } = parseFrontMatter(fs.readFileSync(path.join(SRC, 'posts', f), 'utf8'));
+  const m = f.match(/^(\d{4}-\d{2}-\d{2})-(.+)\.md$/);
+  if (!m) continue;
+  const date = data.date || m[1];
+  const future = date > TODAY;
+  if ((data.draft || future) && !DRAFTS) continue;
+  posts.push({ ...data, date, slug: m[2], url: `/news/${m[2]}/`, body, type: 'article' });
+}
+posts.sort((a, b) => (a.date < b.date ? 1 : -1));
+
+const card = p => `<article class="card"><a href="${p.url}">${p.og_image ? `<img src="${p.og_image}" alt="" loading="lazy">` : ''}<span class="tag">${esc(p.category || 'News')}</span><h3>${esc(p.title)}</h3><p>${esc(p.summary || '')}</p><time datetime="${p.date}">${fmtDate(p.date)}</time></a></article>`;
+
+for (const p of posts) {
+  const content = `<article class="post"><p class="tag">${esc(p.category || 'News')}</p><h1>${esc(p.title)}</h1><p class="meta">By the Paddock Whispers team · <time datetime="${p.date}">${fmtDate(p.date)}</time></p>${p.og_image ? `<img class="hero" src="${p.og_image}" alt="">` : ''}${markdown(p.body)}</article>`;
+  writeOut(p.url, render(content, p));
+}
+
+// Pages and legal pages
+const pages = [];
+for (const dir of ['pages', 'legal']) {
+  for (const f of fs.readdirSync(path.join(SRC, dir)).filter(f => f.endsWith('.html'))) {
+    const { data, body } = parseFrontMatter(fs.readFileSync(path.join(SRC, dir, f), 'utf8'));
+    if (data.draft && !DRAFTS) continue;
+    const content = body.replace('{{latest}}', posts.slice(0, 12).map(card).join('\n') || '<p class="empty">First stories coming soon.</p>');
+    const page = { ...data, url: data.url || '/' };
+    writeOut(page.url, render(content, page));
+    pages.push(page);
+  }
+}
+
+// News index
+if (posts.length) writeOut('/news/', render(`<h1>Latest news and gossip</h1><div class="grid">${posts.map(card).join('\n')}</div>`, { title: 'Latest F1 news and gossip', url: '/news/' }));
+
+// Sitemap and RSS
+const urls = [...pages.filter(p => !p.noindex && p.url !== '/404.html'), ...posts].map(p => `<url><loc>${base}${p.url}</loc>${p.date ? `<lastmod>${p.date}</lastmod>` : ''}</url>`);
+fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
+fs.writeFileSync(path.join(OUT, 'rss.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${esc(site.name)}</title><link>${base}/</link><description>${esc(site.tagline)}</description>\n${posts.slice(0, 30).map(p => `<item><title>${esc(p.title)}</title><link>${base}${p.url}</link><guid>${base}${p.url}</guid><pubDate>${rfcDate(p.date)}</pubDate><description>${esc(p.summary || '')}</description></item>`).join('\n')}\n</channel></rss>\n`);
+
+// Checks: words and claims we never publish
+const RISKY = [/\bofficial\b(?! (?:F1|Formula 1) (?:website|app|channel|statement|account))/i, /\bconfirmed\b(?=[^.]*\brumou?r)/i, /\bguaranteed\b/i, /\bexclusive\b/i];
+let flagged = 0;
+for (const p of posts) for (const re of RISKY) if (re.test(p.body)) { console.log(`  ! ${p.slug}: check wording (${re})`); flagged++; }
+console.log(`Built ${posts.length} posts and ${pages.length} pages into _site/${DRAFTS ? ' (with drafts)' : ''}. ${flagged ? flagged + ' wording flag(s).' : 'No wording flags.'}`);
