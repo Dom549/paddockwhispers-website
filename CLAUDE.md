@@ -11,7 +11,7 @@ Paddock Whispers (paddockwhispers.com) is Dominic Fahy's unofficial F1 fan site:
 - Hosting: Cloudflare (Workers static assets, wrangler.jsonc), deploys on push to main.
 
 ## Voice
-- Witty, warm, plain English, welcoming to new fans. Cheeky, never cruel. No clickbait, no shouting.
+- Witty, warm and welcoming to new fans. Never use the phrase "plain English" or anything that talks down to readers. Cheeky, never cruel. No clickbait, no shouting.
 - UK spelling and UK start times.
 
 ## Rules that are never broken
