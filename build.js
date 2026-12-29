@@ -216,11 +216,23 @@ ${result}
   racePages.push(ip);
 }
 
+// Category pages: one per category, always built (empty ones say so).
+const CATEGORIES = { News: 'The day\'s real stories, short, fast and sourced.', Views: 'Opinions we\'re happy to argue about.', Gossip: 'The rumours doing the rounds, each with its source and our likelihood rating.', Explained: 'How F1 works, without the jargon.', Ratings: 'Driver ratings and winners and losers from every race.' };
+const catPages = [];
+for (const [cat, blurb] of Object.entries(CATEGORIES)) {
+  const list = posts.filter(p => (p.category || 'News') === cat);
+  const url = `/category/${cat.toLowerCase()}/`;
+  const page = { title: `${cat}: latest from ${site.name}`, description: blurb, url };
+  writeOut(url, render(`<p class="tag">${esc(cat)}</p><h1>${esc(cat)}</h1><p>${esc(blurb)}</p><div class="grid">${list.map(card).join('\n') || '<p class="empty">Nothing here yet. Watch this space.</p>'}</div>`, page));
+  if (list.length) catPages.push(page);
+}
+const catNav = `<p class="cat-nav">${Object.keys(CATEGORIES).map(c => `<a href="/category/${c.toLowerCase()}/">${c}</a>`).join(' · ')}</p>`;
+
 // News index
-if (posts.length) writeOut('/news/', render(`<h1>Latest news and gossip</h1><div class="grid">${posts.map(card).join('\n')}</div>`, { title: 'Latest F1 news and gossip', url: '/news/' }));
+if (posts.length) writeOut('/news/', render(`<h1>Latest news and gossip</h1>${catNav}<div class="grid">${posts.map(card).join('\n')}</div>`, { title: 'Latest F1 news and gossip', url: '/news/' }));
 
 // Sitemap and RSS
-const urls = [...pages.filter(p => !p.noindex && p.url !== '/404.html'), ...racePages, ...posts].map(p => `<url><loc>${base}${p.url}</loc>${p.date ? `<lastmod>${p.date}</lastmod>` : ''}</url>`);
+const urls = [...pages.filter(p => !p.noindex && p.url !== '/404.html'), ...racePages, ...catPages, ...posts].map(p => `<url><loc>${base}${p.url}</loc>${p.date ? `<lastmod>${p.date}</lastmod>` : ''}</url>`);
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT, 'rss.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${esc(site.name)}</title><link>${base}/</link><description>${esc(site.tagline)}</description>\n${posts.slice(0, 30).map(p => `<item><title>${esc(p.title)}</title><link>${base}${p.url}</link><guid>${base}${p.url}</guid><pubDate>${rfcDate(p.date)}</pubDate><description>${esc(p.summary || '')}</description></item>`).join('\n')}\n</channel></rss>\n`);
 
