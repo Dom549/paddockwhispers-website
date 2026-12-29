@@ -3,7 +3,7 @@
 Worked through by the 15-minute scheduled task, top to bottom. Status tags:
 [todo], [in progress YYYY-MM-DD HH:MM UTC], [done YYYY-MM-DD: file(s) / commit], [blocked: reason].
 A run takes the first [todo] item (or an [in progress] item older than 60 minutes, which counts as abandoned).
-All articles and guides are drafts (draft: true) until Dominic says "approved". Never use the phrase "plain English".
+The fanzine logo is final (approved by Dominic, 29 Dec 2026; no illustrator). All articles and guides are drafts (draft: true) until Dominic says "approved". Never use the phrase "plain English".
 
 ## Claude can do these without Dominic
 1. [todo] Guide: 2027 F1 calendar with UK start times (src/pages/guide-2027-calendar.html, draft). Only times published by F1 or a reliable source; mark any unconfirmed time "TBC".
@@ -20,7 +20,6 @@ All articles and guides are drafts (draft: true) until Dominic says "approved". 
 12. [todo] Site polish: About page, news index design, article page design with share image, related posts, and a check of mobile layout.
 
 ## Waiting on Dominic (skip these; list them in the update)
-- Final logo: find a human illustrator for the fanzine logo (brief ready).
 - Create @paddockwhispers on Instagram and Facebook.
 - Cloudflare: hello@paddockwhispers.com email forwarding (needs Cloudflare access in his Chrome).
 - Brevo account or list for the newsletter.
