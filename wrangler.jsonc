@@ -1,6 +1,10 @@
 {
   "name": "paddockwhispers-website",
   "compatibility_date": "2025-09-01",
+  // Builds the site before every deploy, so no separate build command is needed in Cloudflare.
+  "build": {
+    "command": "node build.js"
+  },
   "assets": {
     "directory": "./_site",
     "not_found_handling": "404-page"
