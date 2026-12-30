@@ -19,6 +19,7 @@ const path = require('path');
 const { renderResultsHtml } = require('./scripts/lib/results');
 const { renderLive } = require('./scripts/lib/live');
 const { renderSignup } = require('./scripts/lib/signup');
+const { makeAds, nextRaceBox, relatedReading } = require('./scripts/lib/boxes');
 
 const ROOT = __dirname;
 const SRC = path.join(ROOT, 'src');
@@ -140,7 +141,8 @@ function render(content, page) {
     `<meta property="og:image" content="${img}">`,
     '<meta name="twitter:card" content="summary_large_image">',
     ...ld.map(b => `<script type="application/ld+json">${JSON.stringify(b)}</script>`),
-  ].join('\n');
+    ads.head,
+  ].filter(Boolean).join('\n');
   return layout
     .replace('{{head}}', head)
     .replace('{{content}}', content)
@@ -152,6 +154,15 @@ function render(content, page) {
 // Newsletter sign-up box: '' while switched off (src/data/newsletter.json). Throws if switched on before the privacy notice covers it.
 const NL_FILE = path.join(SRC, 'data', 'newsletter.json');
 const signupBox = renderSignup(fs.existsSync(NL_FILE) ? JSON.parse(fs.readFileSync(NL_FILE, 'utf8')) : null, fs.existsSync(path.join(SRC, 'legal', 'privacy.html')) ? fs.readFileSync(path.join(SRC, 'legal', 'privacy.html'), 'utf8') : '');
+
+// Ad slots (off: src/data/ads.json), next-race box and guide list for "related reading".
+const readJson = f => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null);
+const ads = makeAds(readJson(path.join(SRC, 'data', 'ads.json')), fs.existsSync(path.join(SRC, 'legal', 'cookies.html')) ? fs.readFileSync(path.join(SRC, 'legal', 'cookies.html'), 'utf8') : '');
+const seasonFiles = fs.existsSync(path.join(SRC, 'data')) ? fs.readdirSync(path.join(SRC, 'data')).filter(f => /^races-\d{4}\.json$/.test(f)).sort() : [];
+const currentSeason = seasonFiles.length ? readJson(path.join(SRC, 'data', seasonFiles[seasonFiles.length - 1])) : null;
+const nextRace = nextRaceBox(currentSeason, TODAY, !!(currentSeason && (currentSeason.published || DRAFTS)));
+const guides = fs.readdirSync(path.join(SRC, 'pages')).filter(f => /^guide-.*\.html$/.test(f)).map(f => parseFrontMatter(fs.readFileSync(path.join(SRC, 'pages', f), 'utf8')).data).filter(g => g.url && (!g.draft || DRAFTS));
+const guidesFor = url => { const i = guides.findIndex(g => g.url === url); return [...guides.slice(i + 1), ...guides.slice(0, Math.max(i, 0))].filter(g => g.url !== url); };
 
 /* ---------- build ---------- */
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -185,7 +196,7 @@ const LIVE = path.join(SRC, 'live');
 const liveFeed = p => { const f = path.join(LIVE, `${p.slug}.json`); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : { status: 'upcoming', updates: [] }; };
 for (const p of posts) if (p.live) { const feed = liveFeed(p); p.liveHtml = renderLive(p.slug, feed); p.liveText = (feed.updates || []).map(u => u.text).join('\n'); writeOut(`/live/${p.slug}.json`, JSON.stringify(feed)); }
 for (const p of posts) {
-  const content = `<article class="post"><p><a class="tag" href="${catUrl(p.category)}">${esc(p.category || 'News')}</a></p><h1>${esc(p.title)}</h1>${p.summary ? `<p class="standfirst">${esc(p.summary)}</p>` : ''}<p class="meta">By the Paddock Whispers team · <time datetime="${p.date}">${fmtDate(p.date)}</time></p>${p.og_image ? `<img class="hero" src="${p.og_image}" alt="">` : ''}${markdown(p.body)}${p.liveHtml || ''}${share(p)}${signupBox}</article>${related(p)}`;
+  const content = `<article class="post"><p><a class="tag" href="${catUrl(p.category)}">${esc(p.category || 'News')}</a></p><h1>${esc(p.title)}</h1>${p.summary ? `<p class="standfirst">${esc(p.summary)}</p>` : ''}<p class="meta">By the Paddock Whispers team · <time datetime="${p.date}">${fmtDate(p.date)}</time></p>${p.og_image ? `<img class="hero" src="${p.og_image}" alt="">` : ''}${ads.slot('post_top')}${markdown(p.body)}${p.liveHtml || ''}${share(p)}${signupBox}</article>${nextRace}${ads.slot('post_bottom')}${related(p)}${relatedReading(guidesFor(null), 'Guides worth a look')}`;
   writeOut(p.url, render(content, p));
 }
 
@@ -215,6 +226,7 @@ for (const dir of ['pages', 'legal']) {
     let content = body.replace('{{latest}}', posts.slice(0, 12).map(card).join('\n') || '<p class="empty">First stories coming soon.</p>');
     if (content.includes('{{launches}}')) content = renderLaunches(content);
     content = content.includes('{{signup}}') ? content.replace('{{signup}}', signupBox) : /^\/guides\//.test(data.url || '') ? content + signupBox : content;
+    if (/^\/guides\//.test(data.url || '')) content += nextRace + ads.slot('guide_bottom') + relatedReading([...guidesFor(data.url).slice(0, 2), posts[0]]);
     const page = { ...data, url: data.url || '/' };
     writeOut(page.url, render(content, page));
     pages.push(page);
@@ -250,13 +262,14 @@ for (const f of raceFiles) {
 ${rows.map(([a, b]) => `<tr><td><strong>${a}</strong></td><td>${esc(b)}</td></tr>`).join('\n')}
 </tbody></table></div>
 <p class="meta">${esc(season.note || '')}</p>
+${ads.slot('race_mid')}
 <h2>Where to watch</h2>
 <p>${r.tv && r.tv !== 'TBC' ? esc(r.tv) : 'Live on Sky Sports F1 and NOW. Free-to-air highlights: channel TBC.'} See our <a href="/guides/how-to-watch-f1-uk-2027/">guide to watching F1 in the UK</a>.</p>
 <h2>Result</h2>
 ${result}
 <p class="race-nav">${prev ? `<a href="/races/${yr}/${prev.slug}/">← ${esc(prev.name)}</a>` : ''}${prev && next ? ' · ' : ''}${next ? `<a href="/races/${yr}/${next.slug}/">${esc(next.name)} →</a>` : ''}</p>
 <h2>Sources</h2><ul>${srcList}</ul>
-</div>`;
+</div>${relatedReading(guides.filter(g => /calendar|how-to-watch|beginners/.test(g.url)), 'Plan your race weekend')}`;
     const raceCard = `/assets/results/${yr}-${r.slug}-race.png`;
     const page = { title: `${r.name} ${yr}: UK times, TV and results`, description: `${r.name} ${yr} race week: session times in UK time, where to watch and the result.`, url, og_image: fs.existsSync(path.join(SRC, raceCard)) ? raceCard : undefined };
     writeOut(url, render(content, page));

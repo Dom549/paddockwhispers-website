@@ -1,0 +1,6 @@
+{
+  "ads_live": false,
+  "note": "Ad slots are OFF and render nothing. Switch on only after Dominic's AdSense approval, a certified consent message (Google's Privacy & messaging) and updated cookies and privacy pages. See docs/launch-checklist.md. Then fill client and the slot ids, and set ads_live to true.",
+  "client": "",
+  "slots": { "post_top": "", "post_bottom": "", "guide_bottom": "", "race_mid": "" }
+}

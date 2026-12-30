@@ -1,0 +1,22 @@
+// node scripts/boxes-test.js: ad slots stay off and refuse to switch on before consent; next-race and related boxes behave.
+'use strict';
+const assert = require('assert'); const fs = require('fs'); const path = require('path');
+const { makeAds, nextRaceBox, relatedReading } = require('./lib/boxes');
+const cfg = JSON.parse(fs.readFileSync(path.join(__dirname, '../src/data/ads.json'), 'utf8'));
+const cookies = fs.readFileSync(path.join(__dirname, '../src/legal/cookies.html'), 'utf8');
+assert.strictEqual(cfg.ads_live, false, 'ads.json should stay off until Dominic switches ads on');
+const off = makeAds(cfg, cookies);
+assert.strictEqual(off.slot('post_top'), ''); assert.strictEqual(off.head, '');
+const on = { ...cfg, ads_live: true, client: 'ca-pub-123', slots: { post_top: '456' } };
+assert.throws(() => makeAds(on, cookies), /cookies page/);
+assert.throws(() => makeAds({ ...on, client: 'x' }, 'ok'), /ca-pub/);
+const live = makeAds(on, '<p>We use advertising cookies only with your consent.</p>');
+assert(/data-ad-slot="456"/.test(live.slot('post_top')) && live.slot('post_bottom') === '' && /adsbygoogle\.js/.test(live.head));
+const season = JSON.parse(fs.readFileSync(path.join(__dirname, '../src/data/races-2027.json'), 'utf8'));
+assert(/Bahrain Grand Prix/.test(nextRaceBox(season, '2026-12-30', false)) && /In 74 days/.test(nextRaceBox(season, '2026-12-30', false)));
+assert(/Tomorrow/.test(nextRaceBox(season, '2027-03-13', true)) && /\/races\/2027\/bahrain\//.test(nextRaceBox(season, '2027-03-13', true)));
+assert(/Saudi Arabian/.test(nextRaceBox(season, '2027-03-15', true)));
+assert.strictEqual(nextRaceBox(season, '2027-12-13', true), '');
+assert.strictEqual(relatedReading([]), '');
+assert(/<a href="\/x\/">A &amp; B<\/a>/.test(relatedReading([{ title: 'A & B', url: '/x/' }])));
+console.log('boxes tests passed');
