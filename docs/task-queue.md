@@ -18,9 +18,18 @@ The fanzine logo is final (approved by Dominic, 29 Dec 2026; no illustrator). Al
 10. [done 2026-12-29: predictions/ (worker.js, README design, test.mjs, wrangler.example.jsonc), src/pages/predictions.html draft; not switched on] Build: predictions game, simple version (pick the top 3 each race; Cloudflare Worker plus KV storage design and code, not switched on).
 11. [done 2026-12-29: src/pages/guide-sim-racing-beginners.html (affiliate links and disclosure left as marked placeholders)] Guide: best-value sim racing set-ups for beginners (draft; affiliate links left as placeholders until programmes are joined).
 12. [done 2026-12-29: About house rules, featured story on news index, article standfirst, share links, related posts, linked category tags; mobile checked at 390px with no overflow] Site polish: About page, news index design, article page design with share image, related posts, and a check of mobile layout.
+13. [todo] Build: automatic results engine. Pull official session results after each 2027 session from a free, reliable F1 data source (check terms of use first; prefer the Jolpica/Ergast-compatible API or OpenF1), store in src/data/results-2027/, and auto-generate a results card image (fanzine style) and a results section on each race-week page. Off by default; document how to switch on.
+14. [todo] Build: fanzine article image generator (scripts/og-card.js): headline, kicker and a simple original cartoon motif per category, 1200x630 and 1080x1350 (Instagram portrait). Use it for every existing draft.
+15. [todo] Build: short vertical video generator (scripts/reel.js): turn a ratings carousel or results card into a 10 to 15 second animated MP4 (1080x1920) with simple motion, captions and the logo end card, for Reels. Original graphics only, no footage, no music unless royalty-free and licensed.
+16. [todo] Build: live race blog system: a post type that a scheduled task can append timestamped updates to during a session (draft until published), with auto-refresh on the page.
+17. [todo] Content: draft review pack for Dominic: one Claude Doc listing every draft (guides and posts) with a one-paragraph summary, sources checked, anything uncertain, and a suggested publish date, so he can approve them in one go.
+18. [todo] SEO: prepare Google Search Console and Google Publisher Center setup notes (exact steps and values), structured data checks (NewsArticle, Organization, BreadcrumbList), sitemap and RSS validation, and Discover image requirements check.
+19. [todo] Content: car launch and livery calendar for February 2027 (only dates officially announced; others "TBC"), as a draft guide that a task can update as teams announce.
+20. [todo] Content: second "Silly Season" column draft and a "season predictions" fan poll page (static first; works with the predictor later).
 
 ## Waiting on Dominic (skip these; list them in the update)
-- Create @paddockwhispers on Instagram and Facebook.
+- Link Instagram @paddockwhispersgp to the Facebook Page (Instagram app > Edit profile > Page). Facebook Page and Instagram are created (30 Dec).
+- Switch on the predictor and results engine (needs Cloudflare KV / a Cloudflare sign-in in Chrome).
 - Cloudflare: hello@paddockwhispers.com email forwarding (needs Cloudflare access in his Chrome).
 - Brevo account or list for the newsletter.
 - Approve drafts and the launch.
