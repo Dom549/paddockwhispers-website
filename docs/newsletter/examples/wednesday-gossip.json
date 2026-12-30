@@ -1,0 +1,16 @@
+{
+  "name": "2027-01-06-wednesday-gossip",
+  "edition": "wednesday",
+  "issue_date": "Wednesday 6 January 2027",
+  "subject": "psst... the 2028 whispers have started",
+  "preheader": "Hamilton's option, Bortoleto's future and Audi's shortlist, each sourced and rated.",
+  "blocks": [
+    { "type": "intro", "title": "Happy gossip Wednesday", "text": "The 2027 grid was sorted by the end of November, which in F1 terms means the rumour mill has simply moved on a year. Here are this week's whispers. Every item is labelled, names where it came from, and gets our honest likelihood rating." },
+    { "type": "rumour", "label": "Rumour", "title": "Hamilton has an option for 2028", "text": "Lewis Hamilton is contracted to Ferrari for 2027, his third season with the team. RACER's Edd Straw writes that he is understood to have an option for 2028.", "source": "RACER", "source_url": "https://racer.com/2026/12/24/early-signs-to-watch-for-in-f1-s-2027-28-driver-market", "source_date": "24 December 2026", "rating": "likely. An option is normal contract stuff; whether anyone uses it is a 2027 story." },
+    { "type": "rumour", "label": "Rumour", "title": "Bortoleto is safe at Audi", "text": "RACER says Gabriel Bortoleto is understood to be secure for 2028.", "source": "RACER", "source_url": "https://racer.com/2026/12/24/early-signs-to-watch-for-in-f1-s-2027-28-driver-market", "source_date": "24 December 2026", "rating": "very likely. Nothing we've seen points the other way." },
+    { "type": "rumour", "label": "Speculation, not a report", "title": "Audi's shortlist, if it moves on from Hülkenberg", "text": "RACER's analysis suggests Audi might decide the time is right to move on from Nico Hülkenberg, with Carlos Sainz and Oliver Bearman likely high on its list. That's the writer's reading of the market, not a claim that talks are happening.", "source": "RACER", "source_url": "https://racer.com/2026/12/24/early-signs-to-watch-for-in-f1-s-2027-28-driver-market", "source_date": "24 December 2026", "rating": "possible, but early. Hülkenberg is on a multi-year deal." },
+    { "type": "story", "kicker": "The full column", "title": "Silly Season, part one", "text": "Five whispers about 2028, including Red Bull's old interest in Oscar Piastri and Alex Albon's contract year.", "url": "/news/silly-season-column-1/", "image": "/assets/share/2027-01-13-silly-season-1.png", "button": "Read the column" },
+    { "type": "question", "title": "Which 2028 move would you most like to see?", "text": "Hit reply and tell us. We read every one, and the best (and boldest) might turn up in next week's email." },
+    { "type": "signoff", "text": "Back on Monday with the week's news, and a gossip round-up again next Wednesday." }
+  ]
+}

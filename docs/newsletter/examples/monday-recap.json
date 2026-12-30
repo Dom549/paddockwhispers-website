@@ -1,0 +1,26 @@
+{
+  "name": "2027-01-04-monday-recap",
+  "edition": "monday",
+  "issue_date": "Monday 4 January 2027",
+  "subject": "Your week in F1: launch dates, ten Sprints and 69 days to go",
+  "preheader": "No races yet, but plenty to catch up on before launch season.",
+  "blocks": [
+    { "type": "intro", "title": "Morning! Here's your week", "text": "No race to recap yet (Bahrain is on Sunday 14 March), so this Monday is a catch-up on what we've been writing about, and the dates worth knowing. Once the season starts, this email brings you the weekend's result, our ratings and the week ahead." },
+    { "type": "story", "kicker": "Explained", "title": "2027 car launch dates: who shows their hand first?", "text": "Williams goes first on 8 February, Ferrari and Alpine follow on the 17th, and the whole grid turns up in Milan the next day.", "url": "/news/2027-car-launch-dates-explained/", "image": "/assets/share/2027-01-11-car-launch-dates.png" },
+    { "type": "links", "title": "Also on the site", "items": [
+      { "title": "Ten Sprints in 2027: where, when, and why it matters", "url": "/news/ten-sprints-2027/", "text": "Five circuits get their first ever Sprint, Monaco included." },
+      { "title": "Our 2027 predictions: ten calls we'll probably regret by May", "url": "/news/2027-season-predictions/" },
+      { "title": "Meet the 2027 grid", "url": "/news/meet-the-2027-grid/", "text": "11 teams, 22 drivers, one new face." },
+      { "title": "How to watch F1 in the UK in 2027", "url": "/guides/how-to-watch-f1-uk-2027/" }
+    ] },
+    { "type": "dates", "title": "Coming up", "rows": [
+      { "when": "Mon 8 Feb", "what": "Williams launch, London (first 2027 car)" },
+      { "when": "Wed 17 Feb", "what": "Ferrari (Maranello) and Alpine (Milan) launches" },
+      { "when": "Thu 18 Feb", "what": "F1 The Show, Milan: all 11 teams" },
+      { "when": "24 to 27 Feb", "what": "Pre-season testing, Bahrain" },
+      { "when": "Sun 14 Mar, 3pm", "what": "Bahrain Grand Prix, round 1 of 24" }
+    ], "source": "Sources: [Formula1.com](https://www.formula1.com/en/latest/article/official-grand-prix-start-times-for-2027-f1-season-confirmed.1rQfmyNMmlfKoSXqRXuP6G) (9 December 2026), [GPblog](https://www.gpblog.com/en/features/f1-2027-car-launches-every-confirmed-date-so-far) (25 December 2026).", "url": "/guides/2027-f1-calendar/" },
+    { "type": "question", "title": "Who's your champion for 2027?", "text": "One name, no explanations needed. Just hit reply." },
+    { "type": "signoff", "text": "Gossip lands on Wednesday. Have a good week." }
+  ]
+}

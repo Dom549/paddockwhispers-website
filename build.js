@@ -18,6 +18,7 @@ const fs = require('fs');
 const path = require('path');
 const { renderResultsHtml } = require('./scripts/lib/results');
 const { renderLive } = require('./scripts/lib/live');
+const { renderSignup } = require('./scripts/lib/signup');
 
 const ROOT = __dirname;
 const SRC = path.join(ROOT, 'src');
@@ -148,6 +149,10 @@ function render(content, page) {
     .replace(/{{tagline}}/g, esc(site.tagline));
 }
 
+// Newsletter sign-up box: '' while switched off (src/data/newsletter.json). Throws if switched on before the privacy notice covers it.
+const NL_FILE = path.join(SRC, 'data', 'newsletter.json');
+const signupBox = renderSignup(fs.existsSync(NL_FILE) ? JSON.parse(fs.readFileSync(NL_FILE, 'utf8')) : null, fs.existsSync(path.join(SRC, 'legal', 'privacy.html')) ? fs.readFileSync(path.join(SRC, 'legal', 'privacy.html'), 'utf8') : '');
+
 /* ---------- build ---------- */
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
@@ -180,7 +185,7 @@ const LIVE = path.join(SRC, 'live');
 const liveFeed = p => { const f = path.join(LIVE, `${p.slug}.json`); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : { status: 'upcoming', updates: [] }; };
 for (const p of posts) if (p.live) { const feed = liveFeed(p); p.liveHtml = renderLive(p.slug, feed); p.liveText = (feed.updates || []).map(u => u.text).join('\n'); writeOut(`/live/${p.slug}.json`, JSON.stringify(feed)); }
 for (const p of posts) {
-  const content = `<article class="post"><p><a class="tag" href="${catUrl(p.category)}">${esc(p.category || 'News')}</a></p><h1>${esc(p.title)}</h1>${p.summary ? `<p class="standfirst">${esc(p.summary)}</p>` : ''}<p class="meta">By the Paddock Whispers team · <time datetime="${p.date}">${fmtDate(p.date)}</time></p>${p.og_image ? `<img class="hero" src="${p.og_image}" alt="">` : ''}${markdown(p.body)}${p.liveHtml || ''}${share(p)}</article>${related(p)}`;
+  const content = `<article class="post"><p><a class="tag" href="${catUrl(p.category)}">${esc(p.category || 'News')}</a></p><h1>${esc(p.title)}</h1>${p.summary ? `<p class="standfirst">${esc(p.summary)}</p>` : ''}<p class="meta">By the Paddock Whispers team · <time datetime="${p.date}">${fmtDate(p.date)}</time></p>${p.og_image ? `<img class="hero" src="${p.og_image}" alt="">` : ''}${markdown(p.body)}${p.liveHtml || ''}${share(p)}${signupBox}</article>${related(p)}`;
   writeOut(p.url, render(content, p));
 }
 
@@ -209,6 +214,7 @@ for (const dir of ['pages', 'legal']) {
     if (data.draft && !DRAFTS) continue;
     let content = body.replace('{{latest}}', posts.slice(0, 12).map(card).join('\n') || '<p class="empty">First stories coming soon.</p>');
     if (content.includes('{{launches}}')) content = renderLaunches(content);
+    content = content.includes('{{signup}}') ? content.replace('{{signup}}', signupBox) : /^\/guides\//.test(data.url || '') ? content + signupBox : content;
     const page = { ...data, url: data.url || '/' };
     writeOut(page.url, render(content, page));
     pages.push(page);

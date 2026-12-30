@@ -1,0 +1,11 @@
+{
+  "signup_live": false,
+  "note": "Sign-up box and newsletter stay OFF until Dominic has a Brevo list. To switch on, see docs/newsletter/README.md: set form_action to the Brevo form's action URL, check the field names, update the privacy notice, then set signup_live to true.",
+  "form_action": "",
+  "email_field": "EMAIL",
+  "consent_field": "OPT_IN",
+  "honeypot_field": "email_address_check",
+  "sender_address": "",
+  "unsubscribe_tag": "{{ unsubscribe }}",
+  "mirror_tag": "{{ mirror }}"
+}
