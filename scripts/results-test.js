@@ -72,6 +72,9 @@ if (!process.argv.includes('--no-cards')) {
   execFileSync('node', [path.join(__dirname, 'results-card.js'), '--all', '--data', out, '--out', cards], { encoding: 'utf8' });
   assert.strictEqual(fs.readdirSync(cards).filter(f => f.endsWith('.png')).length, 6);
   console.log(`ok  results cards (${cards})`);
+  const reel = path.join(tmp, 'reel.mp4');
+  execFileSync('node', [path.join(__dirname, 'reel.js'), '--results', 'bahrain', 'race', '--data', out, '--out', reel, '--seconds', '10'], { encoding: 'utf8' });
+  assert.ok(fs.statSync(reel).size > 50000); console.log(`ok  results reel (${reel})`);
 }
 // Rebuild the normal site so _site/ is not left with test data in it
 execFileSync('node', [path.join(ROOT, 'build.js')], { encoding: 'utf8' });

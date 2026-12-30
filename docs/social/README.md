@@ -82,3 +82,8 @@ Dates match the draft posts (placeholder launch fortnight, 11 to 22 January 2027
 
 ## Hashtag notes
 Keep to two or three per post. "F1" and "Formula 1" are fine in hashtags and captions to report and inform, but never as our brand name or logo.
+
+## Images and Reels (tools)
+- Article cards: `node scripts/og-card.js <post or guide file>` (or `--all`) makes `src/assets/cards/<name>.png` (1200x630, link card) and `<name>-portrait.png` (1080x1350, Instagram feed). The portrait one is the `ig_image` in each post's front matter.
+- Results cards: `node scripts/results-card.js <race slug> [race|sprint|qualifying]` once the results engine has the data (see docs/results-engine.md).
+- Reels: `node scripts/reel.js --results <race slug> [session]` or `--ratings src/posts/<ratings post>.md` makes a silent 13-second 1080x1920 MP4 in `docs/social/reels/`: title, the top 10 revealed from tenth up to first, three burned-in captions and the logo end card. `--spec <file.json>` for anything else (format in the script). Original graphics only: no footage, photos or music. If music is ever added, use only a track licensed for commercial use and keep the licence in docs/social/. Reels are never posted without Dominic's say-so.
