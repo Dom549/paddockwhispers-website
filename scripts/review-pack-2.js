@@ -33,8 +33,8 @@ const items = [
   { n: 4, kind: 'Page', url: '/predictor-league/', p: 'predictor-league', title: 'The Paddock Whispers Predictor League',
     summary: 'The free season-long game: pick the top three before qualifying, with 3, 1 and 2 bonus points (11 a race at most), season, race and monthly tables, mini-leagues with six-letter codes, a "Prize to be announced" slot, and a clear small print block (free, one entry, 18+ and UK for prizes, separate unticked newsletter box). Until the Worker is switched on, the page shows "Watch this space".',
     sources: 'No outside facts beyond the 2027 calendar. Free entry only, as you set out (no pool betting).',
-    judge: ['<b>Don\'t publish it on its own yet.</b> It links to the terms (item 5, not yet checked by a solicitor) and to a privacy notice at /privacy/, <b>which doesn\'t exist yet</b>. That link would be broken. A privacy notice and cookies page are needed before the league opens. I can draft them next if you\'d like.', 'Switching the game on still needs your Cloudflare sign-in (KV storage).'],
-    date: 'Hold. Publish together with the terms and a privacy notice, ideally by late February so mini-leagues can form before Bahrain.' },
+    judge: ['<b>Don\'t publish it on its own yet.</b> It links to the terms (item 5, not yet checked by a solicitor). It also links to the privacy notice, which is live but says the site collects no personal information yet. <b>The privacy notice and cookies page need updating to cover the league</b> (emails, picks, the pw_player cookie, the newsletter opt-in) before the league opens. I can draft those updates if you\'d like.', 'Switching the game on still needs your Cloudflare sign-in (KV storage).'],
+    date: 'Hold. Publish together with the terms and the updated privacy notice, ideally by late February so mini-leagues can form before Bahrain.' },
   { n: 5, kind: 'Legal page', url: '/predictor-league/terms/', p: 'predictor-league/terms', title: 'Predictor League terms and conditions',
     summary: 'Ten sections written against CAP Code section 8: promoter, eligibility, how to play, points, tie-breaks, the prize, winners, your information, fair play and complaints. The page is noindex and carries a "to be checked by a solicitor" banner. docs/predictor-league-terms-notes.md maps each CAP rule to a section and lists the solicitor questions.',
     sources: 'CAP Code section 08 (read 30 Dec 2026), and CAP AdviceOnline on competitions (4 Feb 2026) and on terms and conditions (28 Aug 2026). This is not legal advice.',
@@ -89,7 +89,7 @@ pre{white-space:pre-wrap;font:14px/1.5 Inter,system-ui,sans-serif;background:var
 <span class="psst">psst... round two</span>
 <h1>6 more drafts for your eyes</h1>
 <p>Everything written since you approved the first 13: the car launch guide, the second Silly Season column, the fan poll, the Predictor League page and its terms, and the sponsor pitch pack. None of it is live or sent. Prepared 30 December 2026.</p>
-<div class="how"><b>How to reply:</b> in the Paddock Whispers chat, e.g. <code>approve 1, 2, 3 with the wording fix; hold 4-5; 6 send first wave</code>. Item 2 is a gossip column and needs your explicit OK. <b>Items 4 and 5 shouldn't go live yet</b>: they need a solicitor check and a privacy notice first.</div>
+<div class="how"><b>How to reply:</b> in the Paddock Whispers chat, e.g. <code>approve 1, 2, 3 with the wording fix; hold 4-5; 6 send first wave</code>. Item 2 is a gossip column and needs your explicit OK. <b>Items 4 and 5 shouldn't go live yet</b>: they need a solicitor check and an updated privacy notice first.</div>
 <ol class="toc">${all.map(i => `<li><a href="#d${i.n}"><b>${i.n}.</b> ${i.title}</a> <span>${i.kind}</span></li>`).join('')}</ol>
 </div></header>
 <main class="band"><div class="wrap">${all.map(card).join('\n')}</div></main></body></html>`;
