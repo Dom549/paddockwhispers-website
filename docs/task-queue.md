@@ -27,8 +27,9 @@ The fanzine logo is final (approved by Dominic, 29 Dec 2026; no illustrator). Al
 19. [todo] Content: car launch and livery calendar for February 2027 (only dates officially announced; others "TBC"), as a draft guide that a task can update as teams announce.
 20. [todo] Content: second "Silly Season" column draft and a "season predictions" fan poll page (static first; works with the predictor later).
 
+Social accounts (30 Dec 2026): Facebook Page facebook.com/paddockwhispers and Instagram @paddockwhispersgp are created and linked in their own Meta business portfolio (business_id 1878134293497351, Page asset_id 1452954387910680). Nothing is posted before launch and Dominic's approval.
+
 ## Waiting on Dominic (skip these; list them in the update)
-- Link Instagram @paddockwhispersgp to the Facebook Page (Instagram app > Edit profile > Page). Facebook Page and Instagram are created (30 Dec).
 - Switch on the predictor and results engine (needs Cloudflare KV / a Cloudflare sign-in in Chrome).
 - Cloudflare: hello@paddockwhispers.com email forwarding (needs Cloudflare access in his Chrome).
 - Brevo account or list for the newsletter.
