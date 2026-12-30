@@ -1,0 +1,103 @@
+---
+url: /predictor-league/
+title: The Paddock Whispers Predictor League
+description: Pick the podium for every 2027 Grand Prix, climb the season table, and take on your mates in your own mini-league. Free to enter.
+draft: true
+og_image: /assets/cards/predictor-league.png
+ig_image: /assets/cards/predictor-league-portrait.png
+---
+<div class="post league">
+<p class="tag">Chat</p>
+<h1>The Paddock Whispers Predictor League</h1>
+<p class="standfirst">Pick the top three for every Grand Prix. Climb the season table. Beat your mates in your own mini-league. <strong>Free to enter, always.</strong></p>
+<div class="prize"><span class="stamp">Season prize</span><p id="prize">Prize to be announced</p></div>
+<h2>How it works</h2>
+<ul>
+<li>Before qualifying starts, pick who finishes first, second and third in the Grand Prix. You can change your picks until qualifying begins.</li>
+<li><strong>3 points</strong> for a driver in the right place, <strong>1 point</strong> for a podium driver in the wrong place, and <strong>2 bonus points</strong> for a perfect podium. That's 11 points a race, tops.</li>
+<li>Tables for the whole season, each race and each month. Ties are split by exact picks, then perfect podiums, then whoever joined first.</li>
+<li>Make a mini-league, share its six-letter code, and it gets its own table.</li>
+</ul>
+<div id="game"><p class="empty">The Predictor League opens before the season starts in Bahrain on 14 March. Watch this space.</p></div>
+<h2>Leaderboards</h2>
+<p class="tabs"><button data-board="season" class="on">Season</button> <button data-board="race">Last race</button> <button data-board="month">This month</button></p>
+<div id="board"><p class="empty">No results yet.</p></div>
+<p class="meta">Free entry, no purchase necessary. One entry per person. Prizes (when announced) are for UK residents aged 18 or over, as set out in the <a href="/predictor-league/terms/">Predictor League terms</a>. We use your email address to run the league and contact winners; newsletter emails only if you tick the box, and you can untick it at any time. See our <a href="/privacy/">privacy notice</a>. Paddock Whispers is an unofficial fan site and this game is not connected with Formula 1 or Formula 1's own games.</p>
+</div>
+<style>
+.league .prize{position:relative;border:3px solid var(--ink);background:var(--paper2);box-shadow:6px 6px 0 var(--ink);padding:26px 22px 14px;margin:26px 0}
+.league .prize p{font:400 26px/1.2 Abril,Georgia,serif;margin:0}
+.league label{display:block;margin:10px 0}
+.league input[type=text],.league input[type=email],.league select{font:inherit;padding:7px 9px;border:2px solid var(--ink);background:var(--paper);max-width:100%}
+.league .check{display:flex;gap:8px;align-items:flex-start;font-size:15px}
+.league button{font:700 15px Inter,system-ui,sans-serif;background:var(--ink);color:var(--paper);border:0;padding:9px 16px;cursor:pointer;box-shadow:3px 3px 0 var(--hi)}
+.league .tabs button{background:var(--paper2);color:var(--ink);border:2px solid var(--ink);box-shadow:none}
+.league .tabs button.on{background:var(--ink);color:var(--paper)}
+.league .box{border:2px solid var(--ink);background:var(--paper2);padding:4px 18px 14px;margin:18px 0}
+</style>
+<script>
+(async () => {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const api = (p, body) => fetch('/api/predictions/' + p, body ? { method: 'POST', body: JSON.stringify(body) } : {}).then(async r => ({ ok: r.ok, data: await r.json().catch(() => ({})) }));
+  let info; try { const r = await api('races'); if (!r.ok) return; info = r.data; } catch { return; }
+  $('prize').textContent = info.prize;
+  const next = info.races.find(r => r.open);
+  const lastDone = [...info.races].reverse().find(r => !r.open);
+  const mine = (await api('mine?round=' + (next ? next.round : 0))).data;
+  const table = rows => rows.length ? '<div class="table-wrap"><table class="schedule"><thead><tr><th>#</th><th>Player</th><th>Points</th><th>Exact</th><th>Races</th></tr></thead><tbody>' + rows.map(r => `<tr><td>${r.pos}</td><td>${esc(r.name)}</td><td>${r.points}</td><td>${r.exact}</td><td>${r.races}</td></tr>`).join('') + '</tbody></table></div>' : '<p class="empty">No results yet.</p>';
+
+  function joinForm() {
+    return `<div class="box"><h2>Join the league</h2>
+<label>Display name (shown on the tables) <input type="text" id="nm" maxlength="24"></label>
+<label>Email (to run the league and contact winners) <input type="email" id="em" maxlength="254"></label>
+<p class="check"><input type="checkbox" id="terms"> <label for="terms">I accept the <a href="/predictor-league/terms/">Predictor League terms</a>.</label></p>
+<p class="check"><input type="checkbox" id="adult"> <label for="adult">I'm 18 or over and live in the UK (needed to win a prize; everyone can play).</label></p>
+<p class="check"><input type="checkbox" id="mk"> <label for="mk">Send me the Paddock Whispers newsletter too. (Optional. Unsubscribe any time.)</label></p>
+<p><button id="join">Join for free</button> <span id="jmsg" role="status"></span></p></div>`;
+  }
+  function pickForm() {
+    if (!next) return '<p class="empty">No races open for picks right now.</p>';
+    const opts = info.drivers.map(d => `<option>${esc(d)}</option>`).join('');
+    const closes = new Date(next.closes).toLocaleString('en-GB', { timeZone: 'Europe/London', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    return `<div class="box"><h2>${esc(next.name)}</h2><p class="meta">Picks close ${closes} UK time</p>` +
+      ['p1', 'p2', 'p3'].map((k, i) => `<label>${['1st', '2nd', '3rd'][i]} <select id="${k}">${opts}</select></label>`).join('') +
+      '<p><button id="go">Save my picks</button> <span id="msg" role="status"></span></p></div>';
+  }
+  function leaguesBox() {
+    const list = (mine.leagues || []).map(l => `<li><a href="#" data-code="${esc(l.code)}">${esc(l.name)}</a> · code <strong>${esc(l.code)}</strong></li>`).join('');
+    return `<div class="box"><h2>Your mini-leagues</h2>${list ? `<ul>${list}</ul>` : '<p class="empty">None yet.</p>'}
+<label>Start one <input type="text" id="lname" maxlength="24" placeholder="The Pit Wall Pub"></label><p><button id="lmake">Create</button></p>
+<label>Got a code? <input type="text" id="lcode" maxlength="6"></label><p><button id="ljoin">Join</button> <span id="lmsg" role="status"></span></p>
+<div id="ltable"></div></div>`;
+  }
+  function render() {
+    $('game').innerHTML = mine.player ? `<p>Playing as <strong>${esc(mine.player.name)}</strong>${mine.player.prize_eligible ? '' : ' (not prize-eligible)'}.</p>` + pickForm() + leaguesBox() : joinForm();
+    if (!mine.player) {
+      $('join').onclick = async () => {
+        const r = await api('join', { name: $('nm').value, email: $('em').value, terms: $('terms').checked, adult: $('adult').checked, marketing: $('mk').checked });
+        if (!r.ok) { $('jmsg').textContent = r.data.error; return; }
+        Object.assign(mine, (await api('mine?round=' + (next ? next.round : 0))).data); render();
+      };
+      return;
+    }
+    if (next) {
+      if (mine.pick) for (const k of ['p1', 'p2', 'p3']) $(k).value = mine.pick[k];
+      $('go').onclick = async () => { const r = await api('pick', { round: next.round, p1: $('p1').value, p2: $('p2').value, p3: $('p3').value }); if (r.ok) mine.pick = { p1: $('p1').value, p2: $('p2').value, p3: $('p3').value }; $('msg').textContent = r.ok ? 'Saved. Good luck!' : r.data.error; };
+    }
+    const showLeague = async code => { const r = await api('league/' + code); $('ltable').innerHTML = r.ok ? `<h3>${esc(r.data.name)} (${r.data.members})</h3>` + table(r.data.rows) : ''; };
+    document.querySelectorAll('[data-code]').forEach(a => a.onclick = e => { e.preventDefault(); showLeague(a.dataset.code); });
+    $('lmake').onclick = async () => { const r = await api('league/create', { name: $('lname').value }); if (!r.ok) { $('lmsg').textContent = r.data.error; return; } (mine.leagues = mine.leagues || []).push(r.data); render(); $('lmsg').textContent = 'Share this code: ' + r.data.code; };
+    $('ljoin').onclick = async () => { const r = await api('league/join', { code: $('lcode').value }); if (!r.ok) { $('lmsg').textContent = r.data.error; return; } if (!(mine.leagues || []).find(l => l.code === r.data.code)) (mine.leagues = mine.leagues || []).push(r.data); render(); showLeague(r.data.code); };
+  }
+  render();
+  const month = new Date().toISOString().slice(0, 7);
+  async function board(kind) {
+    const q = kind === 'race' ? (lastDone ? '?round=' + lastDone.round : null) : kind === 'month' ? '?month=' + month : '';
+    if (q === null) { $('board').innerHTML = '<p class="empty">No races yet.</p>'; return; }
+    $('board').innerHTML = table((await api('leaderboard' + q)).data.rows || []);
+  }
+  document.querySelectorAll('[data-board]').forEach(b => b.onclick = () => { document.querySelectorAll('[data-board]').forEach(x => x.classList.toggle('on', x === b)); board(b.dataset.board); });
+  board('season');
+})();
+</script>
