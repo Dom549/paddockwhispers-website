@@ -3,6 +3,7 @@ title: 2027 F1 car launch dates: who shows their hand first?
 summary: Williams goes first on 8 February, Ferrari and Alpine follow on the 17th, and the whole grid turns up in Milan the next day. Here's the launch calendar so far.
 category: Explained
 og_image: /assets/share/2027-01-11-car-launch-dates.png
+ig_image: /assets/cards/2027-01-11-2027-car-launch-dates-explained-portrait.png
 ---
 Launch season is F1's version of opening presents: lots of excitement, quite a lot of wrapping paper, and the occasional suspicion that what you've been shown isn't quite what turns up in Bahrain. Here's what's been announced so far for 2027.
 
