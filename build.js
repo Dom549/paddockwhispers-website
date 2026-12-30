@@ -108,8 +108,20 @@ function render(content, page) {
     ld.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: base + '/' });
     ld.push({ '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: base + '/', logo: base + '/assets/icon-512.png', sameAs: Object.values(site.social || {}) });
   }
+  // Breadcrumbs for articles, guides and race pages (Google: BreadcrumbList)
+  const crumbs = page.type === 'article' ? [['News', '/news/'], [page.category || 'News', `/category/${String(page.category || 'News').toLowerCase()}/`]]
+    : /^\/guides\//.test(page.url) ? [['Guides', null]]
+    : /^\/races\/\d{4}\/.+/.test(page.url) ? [[`${page.url.split('/')[2]} race weeks`, `/races/${page.url.split('/')[2]}/`]] : null;
+  if (crumbs) {
+    const items = [['Home', '/'], ...crumbs.filter(c => c[1]), [page.title, null]];
+    ld.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, ...(u ? { item: base + u } : {}) })) });
+  }
+  if (/^\/guides\//.test(page.url)) {
+    ld.push({ '@context': 'https://schema.org', '@type': 'Article', headline: page.title, description: desc, image: [img], ...(page.published ? { datePublished: page.published } : {}), ...(page.updated ? { dateModified: page.updated } : {}),
+      author: { '@type': 'Organization', name: site.name, url: base + '/about/' }, publisher: { '@type': 'Organization', name: site.name, logo: { '@type': 'ImageObject', url: base + '/assets/icon-512.png' } }, mainEntityOfPage: base + page.url });
+  }
   if (page.type === 'article') {
-    ld.push({ '@context': 'https://schema.org', '@type': 'NewsArticle', headline: page.title, description: desc, datePublished: page.date,
+    ld.push({ '@context': 'https://schema.org', '@type': 'NewsArticle', headline: page.title, description: desc, datePublished: page.date, dateModified: page.updated || page.date,
       image: [img], author: { '@type': 'Organization', name: site.name, url: base + '/about/' },
       publisher: { '@type': 'Organization', name: site.name, logo: { '@type': 'ImageObject', url: base + '/assets/icon-512.png' } },
       mainEntityOfPage: base + page.url });
@@ -250,7 +262,12 @@ if (posts.length) writeOut('/news/', render(`<h1>Latest news and gossip</h1>${ca
 // Sitemap and RSS
 const urls = [...pages.filter(p => !p.noindex && p.url !== '/404.html'), ...racePages, ...catPages, ...posts].map(p => `<url><loc>${base}${p.url}</loc>${p.date ? `<lastmod>${p.date}</lastmod>` : ''}</url>`);
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
-fs.writeFileSync(path.join(OUT, 'rss.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${esc(site.name)}</title><link>${base}/</link><description>${esc(site.tagline)}</description>\n${posts.slice(0, 30).map(p => `<item><title>${esc(p.title)}</title><link>${base}${p.url}</link><guid>${base}${p.url}</guid><pubDate>${rfcDate(p.date)}</pubDate><description>${esc(p.summary || '')}</description></item>`).join('\n')}\n</channel></rss>\n`);
+fs.writeFileSync(path.join(OUT, 'rss.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>${esc(site.name)}</title><link>${base}/</link><description>${esc(site.tagline)}</description><language>en-gb</language><atom:link href="${base}/rss.xml" rel="self" type="application/rss+xml"/>${posts.length ? `<lastBuildDate>${rfcDate(posts[0].date)}</lastBuildDate>` : ''}\n${posts.slice(0, 30).map(p => `<item><title>${esc(p.title)}</title><link>${base}${p.url}</link><guid>${base}${p.url}</guid><pubDate>${rfcDate(p.date)}</pubDate><description>${esc(p.summary || '')}</description></item>`).join('\n')}\n</channel></rss>\n`);
+
+// Google News sitemap: only articles published in the last two days, as Google asks.
+const twoDaysAgo = new Date(Date.parse(TODAY + 'T00:00:00Z') - 2 * 864e5).toISOString().slice(0, 10);
+const fresh = posts.filter(p => p.date >= twoDaysAgo);
+fs.writeFileSync(path.join(OUT, 'news-sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n${fresh.map(p => `<url><loc>${base}${p.url}</loc><news:news><news:publication><news:name>${esc(site.name)}</news:name><news:language>en</news:language></news:publication><news:publication_date>${p.date}</news:publication_date><news:title>${esc(p.title)}</news:title></news:news></url>`).join('\n')}\n</urlset>\n`);
 
 // Checks: words and claims we never publish
 const RISKY = [/\bofficial\b(?! (?:F1|Formula 1) (?:website|app|channel|statement|account))/i, /\bconfirmed\b(?=[^.]*\brumou?r)/i, /\bguaranteed\b/i, /\bexclusive\b/i, /plain[- ]english/i];
