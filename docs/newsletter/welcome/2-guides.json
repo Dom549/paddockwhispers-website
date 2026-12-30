@@ -1,0 +1,19 @@
+{
+  "name": "welcome-2-guides",
+  "edition": "welcome",
+  "issue_date": "Email 2 of 4",
+  "subject": "New to F1, or just rusty? Start here",
+  "preheader": "How a race weekend works, how to watch in the UK, and the 2027 calendar.",
+  "blocks": [
+    { "type": "intro", "title": "The guides worth a look", "text": "Whether you've watched every race since the 90s or caught one on holiday and got hooked, these are the pages to read first to get ready for a season." },
+    { "type": "story", "kicker": "Start here", "title": "F1 for beginners: how a race weekend works", "text": "Practice, qualifying, Sprints, points and the words the commentators use, all in one place.", "url": "/guides/f1-for-beginners/", "button": "Read the guide" },
+    { "type": "links", "title": "Then these", "items": [
+      { "title": "The 2027 calendar in UK time", "url": "/guides/2027-f1-calendar/", "text": "Every race, qualifying and Sprint start, with track and US times too." },
+      { "title": "How to watch F1 in the UK in 2027", "url": "/guides/how-to-watch-f1-uk-2027/", "text": "Sky, NOW, free-to-air highlights and F1 TV Access, with prices." },
+      { "title": "F1 rules explained", "url": "/guides/f1-rules-explained/", "text": "Tyres, penalties, track limits and Overtake Mode." },
+      { "title": "The 2027 grid", "url": "/guides/2027-f1-grid/", "text": "Who's driving where, team by team." }
+    ] },
+    { "type": "question", "title": "What would you like explained?", "text": "If there's a rule, a term or a bit of strategy that's always puzzled you, reply and tell us. It might be our next guide." },
+    { "type": "signoff", "text": "Next time: a free game to play along with the season." }
+  ]
+}

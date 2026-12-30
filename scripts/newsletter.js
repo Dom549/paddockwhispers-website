@@ -19,7 +19,7 @@ const SITE = 'https://paddockwhispers.com';
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const abs = u => (u && u.startsWith('/') ? SITE + u : u);
 
-const EDITIONS = { monday: 'Monday race recap', wednesday: 'Wednesday gossip' };
+const EDITIONS = { monday: 'Monday race recap', wednesday: 'Wednesday gossip', welcome: 'Welcome' };
 const RATINGS = ["don't hold your breath", 'unlikely', 'possible', 'likely', 'very likely', 'start printing the T-shirts'];
 const LABELS = ['Rumour', 'Report', 'Speculation, not a report'];
 const NEVER = [/plain[- ]english/i, /\bguaranteed\b/i, /\bexclusive\b/i, /\bconfirmed\b(?=[^.]*\brumou?r)/i];
@@ -89,7 +89,7 @@ function main() {
 
 function test() {
   const assert = require('assert');
-  const dir = path.join(ROOT, 'docs/newsletter/examples');
+  for (const dir of ['examples', 'welcome'].map(d => path.join(ROOT, 'docs/newsletter', d)).filter(d => fs.existsSync(d)))
   for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.json'))) {
     const html = build(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
     assert(html.includes(CFG.unsubscribe_tag), `${f}: unsubscribe link`); assert(!/{{(?!\s*(unsubscribe|mirror))\w+}}/.test(html), `${f}: unfilled placeholder`);

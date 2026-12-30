@@ -1,0 +1,15 @@
+{
+  "name": "welcome-1-hello",
+  "edition": "welcome",
+  "issue_date": "Email 1 of 4",
+  "subject": "psst... welcome to Paddock Whispers",
+  "preheader": "What lands in your inbox, and your free 2027 wall planner.",
+  "blocks": [
+    { "type": "intro", "title": "Pull up a chair", "text": "Thanks for signing up. You're now on the list for two emails a week: the **Monday race recap** (the weekend's result, our ratings and what's next, all in UK time) and **Wednesday gossip** (the week's rumours, each with where it came from and how likely we think it is)." },
+    { "type": "story", "kicker": "Your free downloads", "title": "The 2027 wall planner and race draw kit", "text": "All 24 rounds in UK time on one A3 sheet for the fridge, plus a pick-a-driver-from-a-hat kit for the office or the family. Bragging rights only.", "url": "/assets/downloads/wall-planner-2027.pdf", "button": "Download the planner" },
+    { "type": "links", "kicker": "Also free", "title": "The race draw kit", "items": [ { "title": "Download the 2027 race draw kit (PDF)", "url": "/assets/downloads/race-draw-kit-2027.pdf", "text": "22 driver slips, a who-drew-who sheet and a season tracker." } ] },
+    { "type": "intro", "title": "Our house rules", "text": "Every rumour names its source, is labelled as a rumour and gets a likelihood rating, from ‘don't hold your breath’ to ‘start printing the T-shirts’. No made-up insiders, nothing about drivers' private lives, and if we get something wrong, we fix it and say so." },
+    { "type": "question", "title": "Who's your driver?", "text": "Hit reply and tell us who you support, and how long you've been watching. We read every one." },
+    { "type": "signoff", "text": "Next up, in a couple of days: the guides worth reading before Bahrain." }
+  ]
+}

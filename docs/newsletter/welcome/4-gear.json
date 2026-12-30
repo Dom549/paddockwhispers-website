@@ -1,0 +1,13 @@
+{
+  "name": "welcome-4-gear",
+  "edition": "welcome",
+  "issue_date": "Email 4 of 4",
+  "subject": "Could you have made that move into Turn 1?",
+  "preheader": "The best-value way to start sim racing, from about £150.",
+  "blocks": [
+    { "type": "intro", "title": "Fancy a go yourself?", "text": "Sooner or later every fan wonders whether they'd have made that move. A sim racing wheel is the cheapest way to find out, without a crash bill." },
+    { "type": "story", "kicker": "Our guide", "title": "Sim racing for beginners: best-value set-ups", "text": "What force feedback is and why it matters, plus starter set-ups at three budgets, from about £150.", "url": "/guides/sim-racing-for-beginners/", "button": "Read the guide" },
+    { "type": "intro", "text": "That's the end of our welcome emails. From now on it's just the good stuff: the **Monday race recap** and **Wednesday gossip**. If it ever stops being useful, the unsubscribe link is at the bottom of every email, no hard feelings." },
+    { "type": "signoff", "text": "See you on Monday." }
+  ]
+}

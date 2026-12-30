@@ -1,0 +1,13 @@
+{
+  "name": "welcome-3-play-along",
+  "edition": "welcome",
+  "issue_date": "Email 3 of 4",
+  "subject": "Fancy beating your mates at F1?",
+  "preheader": "The free Paddock Whispers Predictor League: pick the podium, every race.",
+  "blocks": [
+    { "type": "intro", "title": "Play along with the season", "text": "Watching is good. Being right about it, in front of your friends, is better." },
+    { "type": "story", "kicker": "Free to enter, always", "title": "The Paddock Whispers Predictor League", "text": "Pick the top three before qualifying for every Grand Prix. 3 points for a driver in the right place, 1 for a podium driver in the wrong place, and 2 bonus points for a perfect podium. There are season, monthly and race tables, plus mini-leagues with a code to share with your mates.", "url": "/predictor-league/", "button": "Join the league" },
+    { "type": "question", "title": "Who's your Bahrain podium?", "text": "Reply with your top three for the opening race on Sunday 14 March. We'll look back at the boldest calls." },
+    { "type": "signoff", "text": "Last one in this welcome series next time: kit for the sim racing curious." }
+  ]
+}
