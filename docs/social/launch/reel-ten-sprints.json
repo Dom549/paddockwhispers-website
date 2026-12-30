@@ -1,0 +1,73 @@
+{
+ "name": "launch-ten-sprints-2027",
+ "kicker": "2027 Sprint weekends",
+ "title": "Ten Sprints",
+ "rows": [
+  {
+   "pos": "1",
+   "main": "Bahrain GP",
+   "sub": "Sprint Sat 13 Mar, 12:00 UK",
+   "value": ""
+  },
+  {
+   "pos": "3",
+   "main": "Australian GP",
+   "sub": "Sprint Sat 3 Apr, 02:00 UK",
+   "value": ""
+  },
+  {
+   "pos": "4",
+   "main": "Japanese GP",
+   "sub": "Sprint Sat 10 Apr, 03:00 UK",
+   "value": ""
+  },
+  {
+   "pos": "7",
+   "main": "Canadian GP",
+   "sub": "Sprint Sat 22 May, 17:00 UK",
+   "value": ""
+  },
+  {
+   "pos": "8",
+   "main": "Monaco GP",
+   "sub": "Sprint Sat 5 Jun, 11:00 UK",
+   "value": ""
+  },
+  {
+   "pos": "10",
+   "main": "British GP",
+   "sub": "Sprint Sat 3 Jul, 12:00 UK",
+   "value": ""
+  },
+  {
+   "pos": "14",
+   "main": "Italian GP",
+   "sub": "Sprint Sat 4 Sept, 11:00 UK",
+   "value": ""
+  },
+  {
+   "pos": "21",
+   "main": "São Paulo GP",
+   "sub": "Sprint Sat 6 Nov, 14:00 UK",
+   "value": ""
+  },
+  {
+   "pos": "23",
+   "main": "Qatar GP",
+   "sub": "Sprint Sat 4 Dec, 14:00 UK",
+   "value": ""
+  },
+  {
+   "pos": "24",
+   "main": "Abu Dhabi GP",
+   "sub": "Sprint Sat 11 Dec, 10:00 UK",
+   "value": ""
+  }
+ ],
+ "captions": [
+  "Ten Sprint weekends in 2027",
+  "Five of them for the first time",
+  "Full list at paddockwhispers.com"
+ ],
+ "small": "Source: Formula 1 calendar (16 Sep 2026) and start times (9 Dec 2026). UK times."
+}

@@ -1,0 +1,61 @@
+{
+ "name": "launch-car-launch-calendar",
+ "kicker": "Launch season",
+ "title": "Who unwraps what, and when",
+ "rows": [
+  {
+   "pos": "1",
+   "main": "Williams",
+   "sub": "Launch in London",
+   "value": "8 Feb"
+  },
+  {
+   "pos": "2",
+   "main": "Ferrari",
+   "sub": "SF-27, Maranello",
+   "value": "17 Feb"
+  },
+  {
+   "pos": "3",
+   "main": "Alpine",
+   "sub": "A527, Milan",
+   "value": "17 Feb"
+  },
+  {
+   "pos": "4",
+   "main": "Red Bull",
+   "sub": "Milan party, car TBC",
+   "value": "17 Feb"
+  },
+  {
+   "pos": "5",
+   "main": "All 11 teams",
+   "sub": "F1 The Show, Milan",
+   "value": "18 Feb"
+  },
+  {
+   "pos": "6",
+   "main": "Fans",
+   "sub": "Milan Fan Festival",
+   "value": "18-20 Feb"
+  },
+  {
+   "pos": "7",
+   "main": "Testing",
+   "sub": "Bahrain",
+   "value": "24-27 Feb"
+  },
+  {
+   "pos": "8",
+   "main": "Round 1",
+   "sub": "Bahrain GP, 3pm UK",
+   "value": "14 Mar"
+  }
+ ],
+ "captions": [
+  "The 2027 launch calendar so far",
+  "All 11 teams in Milan on 18 Feb",
+  "Full list at paddockwhispers.com"
+ ],
+ "small": "Sources: Formula1.com, Autosport, GPblog (Sept to Dec 2026). Seven teams TBC."
+}
