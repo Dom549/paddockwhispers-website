@@ -1,0 +1,28 @@
+{
+  "checked": "2026-12-30",
+  "note": "Update this file as teams announce dates, then rebuild. status: announced (a team or F1 has said it), unconfirmed (reported or partly announced), tbc (nothing announced). Keep every entry tied to a source in 'sources'.",
+  "events": [
+    { "date": "2027-02-08", "team": "Williams", "car": "Name TBC (reported as FW50)", "what": "Livery launch in London. The car then goes on show at a public exhibition in London, 11 to 28 February.", "status": "announced", "src": ["autosport", "gpblog", "grandepremio"] },
+    { "date": "2027-02-17", "team": "Ferrari", "car": "SF-27", "what": "Unveiled at the team's Maranello base, then a short shakedown at Fiorano the same day (limited to 15 km), shared by Leclerc and Hamilton.", "status": "announced", "src": ["autosport", "gpblog"] },
+    { "date": "2027-02-17", "team": "Alpine", "car": "A527", "what": "Launch in Milan.", "status": "announced", "src": ["gpblog", "grandepremio"] },
+    { "date": "2027-02-17", "team": "Red Bull", "car": "RB23 (not confirmed)", "what": "A launch party in Milan, 10pm to 1am local time (9pm to midnight UK). The team hasn't said whether the car will be there.", "status": "unconfirmed", "src": ["gpblog", "f1ingenerale"] },
+    { "date": "2027-02-18", "team": "All 11 teams", "car": "Every 2027 livery expected", "what": "F1 The Show, one night only in Milan, with drivers and team principals from all 11 teams. Venue reported as the Unipol Dome (Williams calls it the Unipol Arena). Tickets sold out.", "status": "announced", "src": ["f1", "williams", "gpblog"] },
+    { "date": "2027-02-18", "team": "Fans", "car": "", "what": "Milan Fan Festival, 18 to 20 February, free, alongside F1 The Show. Venue and programme still to be announced.", "status": "announced", "src": ["f1", "autosport"] },
+    { "date": null, "team": "McLaren", "car": "TBC", "what": "No date announced.", "status": "tbc", "src": ["gpblog"] },
+    { "date": null, "team": "Mercedes", "car": "TBC", "what": "No date announced.", "status": "tbc", "src": ["gpblog"] },
+    { "date": null, "team": "Racing Bulls", "car": "TBC", "what": "No date announced.", "status": "tbc", "src": ["gpblog"] },
+    { "date": null, "team": "Aston Martin", "car": "TBC", "what": "No date announced.", "status": "tbc", "src": ["gpblog"] },
+    { "date": null, "team": "Haas", "car": "TBC", "what": "No date announced.", "status": "tbc", "src": ["gpblog"] },
+    { "date": null, "team": "Audi", "car": "TBC", "what": "No date announced.", "status": "tbc", "src": ["gpblog"] },
+    { "date": null, "team": "Cadillac", "car": "TBC", "what": "No date announced.", "status": "tbc", "src": ["gpblog"] },
+    { "date": "2027-02-24", "team": "Testing", "car": "", "what": "Pre-season testing in Bahrain, 24 to 27 February.", "status": "announced", "src": ["gpblog", "grandepremio"] }
+  ],
+  "sources": {
+    "f1": { "name": "F1 Live to return in 2027 with unmissable three-day fan event in Milan", "outlet": "Formula1.com", "date": "2026-09-04", "url": "https://www.formula1.com/en/latest/article/f1-live-to-return-in-2027-with-unmissable-three-day-fan-event-in-milan.wf1XGQ4qkl3Md7Q7o7sX1" },
+    "williams": { "name": "F1 Live Milan announced for 2027", "outlet": "Williams Racing", "date": "2026-09-04", "url": "https://www.williamsf1.com/articles/5aae06d0-5c6a-4ac2-9f95-1cea73216c64/f1-live-milan-announced-for-2027" },
+    "autosport": { "name": "Ferrari reveals name and launch date for 2027 F1 car", "outlet": "Autosport", "date": "2026-12-16", "url": "https://www.autosport.com/f1/news/5pm-gmt-ferrari-reveals-name-and-launch-date-for-2027-f1-car/10883314/" },
+    "gpblog": { "name": "F1 2027 car launches: every confirmed date so far", "outlet": "GPblog", "date": "2026-12-25", "url": "https://www.gpblog.com/en/features/f1-2027-car-launches-every-confirmed-date-so-far" },
+    "grandepremio": { "name": "F1 Today: 2027 car launches confirmed", "outlet": "Grande Premio", "date": "2026-12-22", "url": "https://grandepremio.com/en/f1/f1-today-2027-car-launches-confirmed-as-aston-martin-reshapes-its-technical-structure/" },
+    "f1ingenerale": { "name": "F1 2027 car presentations confirmed with schedule and dates", "outlet": "F1 in Generale", "date": "2026-12-22", "url": "https://f1ingenerale.com/en/formula-1-news/2027-f1-car-presentations/" }
+  }
+}

@@ -184,13 +184,31 @@ for (const p of posts) {
   writeOut(p.url, render(content, p));
 }
 
+// Car launch calendar: {{launches}}, {{launches_sources}} and {{launches_checked}} filled from src/data/launches-<year>.json
+function renderLaunches(content) {
+  const f = path.join(SRC, 'data', 'launches-2027.json');
+  if (!fs.existsSync(f)) return content;
+  const d = JSON.parse(fs.readFileSync(f, 'utf8'));
+  const dayFmt = x => new Date(x + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const label = { announced: 'Announced', unconfirmed: 'Not confirmed', tbc: 'TBC' };
+  const ev = [...d.events].sort((a, b) => (a.date || '9999') < (b.date || '9999') ? -1 : (a.date || '9999') > (b.date || '9999') ? 1 : 0);
+  const keys = [...new Set(ev.flatMap(e => e.src || []))];
+  const refs = list => list.length ? `<sup>${list.map(k => `<a href="#src-${k}">${keys.indexOf(k) + 1}</a>`).join(',')}</sup>` : '';
+  const table = `<div class="table-wrap"><table class="schedule"><thead><tr><th>Date</th><th>Team</th><th>Car</th><th>What's happening</th><th>Status</th></tr></thead><tbody>
+${ev.map(e => `<tr${e.status === 'tbc' ? ' class="tbc"' : ''}><td style="white-space:nowrap"><strong>${e.date ? dayFmt(e.date) : 'TBC'}</strong></td><td><strong>${esc(e.team)}</strong></td><td>${esc(e.car || '')}</td><td>${esc(e.what)} ${refs(e.src || [])}</td><td>${label[e.status] || esc(e.status)}</td></tr>`).join('\n')}
+</tbody></table></div>`;
+  const srcs = `<ol>${keys.map(k => { const s = d.sources[k]; return `<li id="src-${k}"><a href="${esc(s.url)}">${esc(s.name)}</a>, ${esc(s.outlet)}, ${fmtDate(s.date)}</li>`; }).join('')}</ol>`;
+  return content.replace('{{launches}}', table).replace('{{launches_sources}}', srcs).replace('{{launches_checked}}', `Last checked ${fmtDate(d.checked)}`);
+}
+
 // Pages and legal pages
 const pages = [];
 for (const dir of ['pages', 'legal']) {
   for (const f of fs.readdirSync(path.join(SRC, dir)).filter(f => f.endsWith('.html'))) {
     const { data, body } = parseFrontMatter(fs.readFileSync(path.join(SRC, dir, f), 'utf8'));
     if (data.draft && !DRAFTS) continue;
-    const content = body.replace('{{latest}}', posts.slice(0, 12).map(card).join('\n') || '<p class="empty">First stories coming soon.</p>');
+    let content = body.replace('{{latest}}', posts.slice(0, 12).map(card).join('\n') || '<p class="empty">First stories coming soon.</p>');
+    if (content.includes('{{launches}}')) content = renderLaunches(content);
     const page = { ...data, url: data.url || '/' };
     writeOut(page.url, render(content, page));
     pages.push(page);
