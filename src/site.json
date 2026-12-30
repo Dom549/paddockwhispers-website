@@ -2,7 +2,7 @@
   "name": "Paddock Whispers",
   "tagline": "GP news, views and gossip",
   "url": "https://paddockwhispers.com",
-  "launched": false,
+  "launched": true,
   "email": "",
   "social": {}
 }

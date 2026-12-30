@@ -7,7 +7,7 @@ Paddock Whispers (paddockwhispers.com) is Dominic Fahy's unofficial F1 fan site:
 - Articles: `src/posts/YYYY-MM-DD-slug.md` with front matter: title, summary, category (News, Views, Gossip, Explained, Ratings), og_image, draft.
 - New articles start `draft: true` and go live only after Dominic says "approved" (for the first month; review later).
 - Future-dated posts are hidden until their date; a GitHub Action rebuilds each morning.
-- `src/site.json` `launched: false` keeps every page noindex. Switch to true only when Dominic approves launch.
+- The site is LIVE and indexable (`launched: true`, Dominic approved launch on 30 December 2026). Approved posts publish one a day.
 - Hosting: Cloudflare (Workers static assets, wrangler.jsonc), deploys on push to main.
 
 ## Working style (Dominic, 29 December 2026)
