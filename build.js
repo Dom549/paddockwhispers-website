@@ -152,7 +152,7 @@ function render(content, page) {
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 copyDir(path.join(SRC, 'assets'), path.join(OUT, 'assets'));
-for (const f of ['robots.txt']) if (fs.existsSync(path.join(SRC, f))) fs.copyFileSync(path.join(SRC, f), path.join(OUT, f));
+for (const f of fs.readdirSync(SRC).filter(f => f === 'robots.txt' || /^google[0-9a-f]+\.html$/.test(f))) fs.copyFileSync(path.join(SRC, f), path.join(OUT, f));
 
 // Posts
 const posts = [];
