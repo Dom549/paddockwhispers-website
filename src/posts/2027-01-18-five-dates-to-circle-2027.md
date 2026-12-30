@@ -3,7 +3,6 @@ title: Five dates to circle on the 2027 F1 calendar
 summary: From a 2am Sprint in Melbourne to Silverstone's Sprint weekend and a 4am Las Vegas finish, the dates UK fans will want in the diary.
 category: Explained
 og_image: /assets/share/2027-01-18-five-dates.png
-draft: true
 ---
 Twenty-four races is a lot of diary. If you only block out five weekends, make it these. All times are UK time, converted from the start times Formula 1 has published.
 

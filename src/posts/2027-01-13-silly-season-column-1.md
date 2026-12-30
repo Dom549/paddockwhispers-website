@@ -3,7 +3,6 @@ title: "Silly Season, part one: the whispers about 2028 have already started"
 summary: The 2027 grid is settled, so naturally everyone's talking about 2028. Our first Silly Season column rounds up the rumours, where they came from, and how likely we think they are.
 category: Gossip
 og_image: /assets/share/2027-01-13-silly-season-1.png
-draft: true
 ---
 The 2027 grid was sorted by the end of November, which in F1 terms means the gossip has simply moved on a year. Welcome to our first Silly Season column. The house rules: every item is a **rumour** unless we say otherwise, every rumour names where it came from, and every one gets our honest likelihood rating, from "don't hold your breath" to "start printing the T-shirts".
 

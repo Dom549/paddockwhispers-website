@@ -3,7 +3,6 @@ title: "Our 2027 predictions: ten calls we'll probably regret by May"
 summary: Ten Sprints, a settled grid and a second year of the new rules. Here are our bold, mild and frankly silly predictions for 2027. Tell us yours.
 category: Views
 og_image: /assets/share/2027-01-15-predictions.png
-draft: true
 ---
 Predictions are the most fun you can have before a wheel has turned, and the most embarrassing by about round four. These are opinions, not tips, and we fully expect some of them to age like milk.
 
