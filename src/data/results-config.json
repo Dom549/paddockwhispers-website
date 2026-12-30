@@ -1,0 +1,10 @@
+{
+  "enabled": false,
+  "terms_accepted": false,
+  "season": 2027,
+  "source": "jolpica",
+  "base_url": "https://api.jolpi.ca/ergast/f1",
+  "terms_url": "https://github.com/jolpica/jolpica-f1/blob/main/TERMS.md",
+  "wait_hours_after_session": 3,
+  "note": "Off by default. See docs/results-engine.md before switching on. Both enabled and terms_accepted must be true."
+}

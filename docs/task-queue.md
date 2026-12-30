@@ -18,7 +18,7 @@ The fanzine logo is final (approved by Dominic, 29 Dec 2026; no illustrator). Al
 10. [done 2026-12-29: predictions/ (worker.js, README design, test.mjs, wrangler.example.jsonc), src/pages/predictions.html draft; not switched on] Build: predictions game, simple version (pick the top 3 each race; Cloudflare Worker plus KV storage design and code, not switched on).
 11. [done 2026-12-29: src/pages/guide-sim-racing-beginners.html (affiliate links and disclosure left as marked placeholders)] Guide: best-value sim racing set-ups for beginners (draft; affiliate links left as placeholders until programmes are joined).
 12. [done 2026-12-29: About house rules, featured story on news index, article standfirst, share links, related posts, linked category tags; mobile checked at 390px with no overflow] Site polish: About page, news index design, article page design with share image, related posts, and a check of mobile layout.
-13. [in progress 2026-12-30 13:23 UTC] Build: automatic results engine. Pull official session results after each 2027 session from a free, reliable F1 data source (check terms of use first; prefer the Jolpica/Ergast-compatible API or OpenF1), store in src/data/results-2027/, and auto-generate a results card image (fanzine style) and a results section on each race-week page. Off by default; document how to switch on.
+13. [done 2026-12-30: scripts/results-fetch.js, results-card.js, lib/results.js, results-test.js, src/data/results-config.json (off), .github/workflows/results.yml (needs RESULTS_ENGINE=on), docs/results-engine.md; Jolpica chosen, OpenF1 ruled out (non-commercial licence); Dominic to read Jolpica terms before switch-on] Build: automatic results engine. Pull official session results after each 2027 session from a free, reliable F1 data source (check terms of use first; prefer the Jolpica/Ergast-compatible API or OpenF1), store in src/data/results-2027/, and auto-generate a results card image (fanzine style) and a results section on each race-week page. Off by default; document how to switch on.
 14. [todo] Build: fanzine article image generator (scripts/og-card.js): headline, kicker and a simple original cartoon motif per category, 1200x630 and 1080x1350 (Instagram portrait). Use it for every existing draft.
 15. [todo] Build: short vertical video generator (scripts/reel.js): turn a ratings carousel or results card into a 10 to 15 second animated MP4 (1080x1920) with simple motion, captions and the logo end card, for Reels. Original graphics only, no footage, no music unless royalty-free and licensed.
 16. [todo] Build: live race blog system: a post type that a scheduled task can append timestamped updates to during a session (draft until published), with auto-refresh on the page.
@@ -33,7 +33,8 @@ The fanzine logo is final (approved by Dominic, 29 Dec 2026; no illustrator). Al
 Social accounts (30 Dec 2026): Facebook Page facebook.com/paddockwhispers and Instagram @paddockwhispersgp are created and linked in their own Meta business portfolio (business_id 1878134293497351, Page asset_id 1452954387910680). Nothing is posted before launch and Dominic's approval.
 
 ## Waiting on Dominic (skip these; list them in the update)
-- Switch on the predictor and results engine (needs Cloudflare KV / a Cloudflare sign-in in Chrome).
+- Switch on the predictor (needs Cloudflare KV / a Cloudflare sign-in in Chrome).
+- Results engine: read the Jolpica F1 API terms of use, then follow docs/results-engine.md "Switching on" (config switch plus GitHub variable RESULTS_ENGINE=on).
 - Cloudflare: hello@paddockwhispers.com email forwarding (needs Cloudflare access in his Chrome).
 - Brevo account or list for the newsletter.
 - Approve drafts and the launch.

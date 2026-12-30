@@ -16,6 +16,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const { renderResultsHtml } = require('./scripts/lib/results');
 
 const ROOT = __dirname;
 const SRC = path.join(ROOT, 'src');
@@ -180,7 +181,7 @@ for (const dir of ['pages', 'legal']) {
 }
 
 // Race-week pages: one per race from src/data/races-<season>.json. Hidden until the file says "published": true (or --drafts).
-const DATA = path.join(SRC, 'data');
+const DATA = process.env.PW_DATA_DIR || path.join(SRC, 'data');
 const raceFiles = fs.existsSync(DATA) ? fs.readdirSync(DATA).filter(f => /^races-\d{4}\.json$/.test(f)) : [];
 const racePages = [];
 const ukLabel = { sprint_qualifying: 'Sprint Qualifying', sprint: 'Sprint', qualifying: 'Qualifying', race: 'Grand Prix' };
@@ -193,7 +194,10 @@ for (const f of raceFiles) {
     const prev = season.races[i - 1], next = season.races[i + 1];
     const url = `/races/${yr}/${r.slug}/`;
     const rows = [['Practice', r.uk.practice || 'TBC'], ...['sprint_qualifying', 'sprint', 'qualifying', 'race'].filter(k => r.uk[k] !== null && r.uk[k] !== undefined).map(k => [ukLabel[k], r.uk[k] || 'TBC'])];
-    const result = r.result
+    const resFile = path.join(DATA, `results-${yr}`, `${r.slug}.json`);
+    const stored = fs.existsSync(resFile) ? JSON.parse(fs.readFileSync(resFile, 'utf8')) : null;
+    const engineHtml = renderResultsHtml(stored, { cardUrl: s => fs.existsSync(path.join(SRC, 'assets/results', `${yr}-${r.slug}-${s}.png`)) ? `/assets/results/${yr}-${r.slug}-${s}.png` : null });
+    const result = engineHtml ? engineHtml : r.result
       ? `<ol>${r.result.map(x => `<li>${esc(x)}</li>`).join('')}</ol>${r.result_source ? `<p class="meta">Result source: <a href="${esc(r.result_source)}">${esc(r.result_source)}</a></p>` : ''}`
       : '<p class="empty">Results will appear here after the race.</p>';
     const content = `<div class="post race-week">
@@ -212,7 +216,8 @@ ${result}
 <p class="race-nav">${prev ? `<a href="/races/${yr}/${prev.slug}/">← ${esc(prev.name)}</a>` : ''}${prev && next ? ' · ' : ''}${next ? `<a href="/races/${yr}/${next.slug}/">${esc(next.name)} →</a>` : ''}</p>
 <h2>Sources</h2><ul>${srcList}</ul>
 </div>`;
-    const page = { title: `${r.name} ${yr}: UK times, TV and results`, description: `${r.name} ${yr} race week: session times in UK time, where to watch and the result.`, url };
+    const raceCard = `/assets/results/${yr}-${r.slug}-race.png`;
+    const page = { title: `${r.name} ${yr}: UK times, TV and results`, description: `${r.name} ${yr} race week: session times in UK time, where to watch and the result.`, url, og_image: fs.existsSync(path.join(SRC, raceCard)) ? raceCard : undefined };
     writeOut(url, render(content, page));
     racePages.push(page);
   });
