@@ -34,10 +34,17 @@ The fanzine logo is final (approved by Dominic, 29 Dec 2026; no illustrator). Al
 26. [todo] Newsletter: design the weekly email (Monday race recap, Wednesday gossip) as a reusable HTML template in docs/newsletter/, plus a sign-up box component for the site (switched off until a Brevo list exists).
 27. [todo] Launch checklist: docs/launch-checklist.md covering everything needed to switch src/site.json launched to true on 2 February (content, legal pages, cookie consent if ads or analytics are added, Search Console, Publisher Center, AdSense application, social accounts, image checks), marking each as done, ready or needs Dominic.
 28. [todo] Content: three more evergreen guides as drafts: F1 tyres explained, how F1 points and tie-breaks work, and a glossary of 50 F1 terms (sourced, in the house voice).
+29. [todo] Income actions 3 and 7 (plan doc, "50 actions"): ad slot placeholders in the post, guide and race-page templates (hidden until ads are switched on), and "related reading" and "next race" boxes on every page.
+30. [todo] Income action 13: draft buying guides "Best sim racing wheel under £300" and "Best budget sim racing rig" (sourced prices with dates; affiliate links left as hidden placeholders; disclosure box ready).
+31. [todo] Income actions 31 and 34: printable 2027 season wall planner (PDF, fanzine style, UK times) and an office-sweepstake kit (PDF), as free downloads behind an email sign-up (switched off until a Brevo list exists).
+32. [todo] Income action 48: welcome email series (4 emails) in docs/newsletter/welcome/, pointing new readers to the guides, the Predictor League and the buying guides.
+33. [todo] Income action 24: media kit page (draft) with audience sections ready to fill from real analytics; no invented figures.
+34. [todo] Income actions 15 and 18: circuit travel guide drafts for Silverstone and Spa, and an F1 books and documentaries round-up (affiliate links as hidden placeholders).
 
 Social accounts (30 Dec 2026): Facebook Page facebook.com/paddockwhispers and Instagram @paddockwhispersgp are created and linked in their own Meta business portfolio (business_id 1878134293497351, Page asset_id 1452954387910680). Nothing is posted before launch and Dominic's approval.
 
 ## Waiting on Dominic (skip these; list them in the update)
+- Sign up to affiliate programmes (Amazon Associates UK, sim racing brands, TV/streaming, travel, tickets) and Google AdSense at launch.
 - Switch on the predictor (needs Cloudflare KV / a Cloudflare sign-in in Chrome).
 - Results engine: read the Jolpica F1 API terms of use, then follow docs/results-engine.md "Switching on" (config switch plus GitHub variable RESULTS_ENGINE=on).
 - Cloudflare: hello@paddockwhispers.com email forwarding (needs Cloudflare access in his Chrome).
