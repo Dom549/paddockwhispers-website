@@ -17,6 +17,7 @@
 const fs = require('fs');
 const path = require('path');
 const { renderResultsHtml } = require('./scripts/lib/results');
+const { renderLive } = require('./scripts/lib/live');
 
 const ROOT = __dirname;
 const SRC = path.join(ROOT, 'src');
@@ -162,8 +163,12 @@ const share = p => { const u = encodeURIComponent(base + p.url), t = encodeURICo
 const related = p => { const same = posts.filter(q => q !== p && (q.category || 'News') === (p.category || 'News'));
   const pick = [...same, ...posts.filter(q => q !== p && !same.includes(q))].slice(0, 3);
   return pick.length ? `<section class="related"><h2>More from Paddock Whispers</h2><div class="grid">${pick.map(card).join('\n')}</div></section>` : ''; };
+// Live blogs: posts with "live: true" get their updates from src/live/<slug>.json, copied to /live/<slug>.json for auto-refresh.
+const LIVE = path.join(SRC, 'live');
+const liveFeed = p => { const f = path.join(LIVE, `${p.slug}.json`); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : { status: 'upcoming', updates: [] }; };
+for (const p of posts) if (p.live) { const feed = liveFeed(p); p.liveHtml = renderLive(p.slug, feed); p.liveText = (feed.updates || []).map(u => u.text).join('\n'); writeOut(`/live/${p.slug}.json`, JSON.stringify(feed)); }
 for (const p of posts) {
-  const content = `<article class="post"><p><a class="tag" href="${catUrl(p.category)}">${esc(p.category || 'News')}</a></p><h1>${esc(p.title)}</h1>${p.summary ? `<p class="standfirst">${esc(p.summary)}</p>` : ''}<p class="meta">By the Paddock Whispers team · <time datetime="${p.date}">${fmtDate(p.date)}</time></p>${p.og_image ? `<img class="hero" src="${p.og_image}" alt="">` : ''}${markdown(p.body)}${share(p)}</article>${related(p)}`;
+  const content = `<article class="post"><p><a class="tag" href="${catUrl(p.category)}">${esc(p.category || 'News')}</a></p><h1>${esc(p.title)}</h1>${p.summary ? `<p class="standfirst">${esc(p.summary)}</p>` : ''}<p class="meta">By the Paddock Whispers team · <time datetime="${p.date}">${fmtDate(p.date)}</time></p>${p.og_image ? `<img class="hero" src="${p.og_image}" alt="">` : ''}${markdown(p.body)}${p.liveHtml || ''}${share(p)}</article>${related(p)}`;
   writeOut(p.url, render(content, p));
 }
 
@@ -250,7 +255,7 @@ fs.writeFileSync(path.join(OUT, 'rss.xml'), `<?xml version="1.0" encoding="UTF-8
 // Checks: words and claims we never publish
 const RISKY = [/\bofficial\b(?! (?:F1|Formula 1) (?:website|app|channel|statement|account))/i, /\bconfirmed\b(?=[^.]*\brumou?r)/i, /\bguaranteed\b/i, /\bexclusive\b/i, /plain[- ]english/i];
 let flagged = 0;
-for (const p of posts) for (const re of RISKY) if (re.test(p.body.replace(/\]\([^)]*\)/g, "]"))) { console.log(`  ! ${p.slug}: check wording (${re})`); flagged++; }
+for (const p of posts) for (const re of RISKY) if (re.test((p.body + '\n' + (p.liveText || '')).replace(/\]\([^)]*\)/g, "]"))) { console.log(`  ! ${p.slug}: check wording (${re})`); flagged++; }
 for (const dir of ['pages', 'legal']) for (const f of fs.readdirSync(path.join(SRC, dir)).filter(f => f.endsWith('.html'))) {
   const { data, body } = parseFrontMatter(fs.readFileSync(path.join(SRC, dir, f), 'utf8'));
   if (data.draft && !DRAFTS) continue;
