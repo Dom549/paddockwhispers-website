@@ -9,7 +9,7 @@ ig_image: /assets/cards/poll-2027-season-portrait.png
 <div class="post poll">
 <p class="tag">Chat</p>
 <h1>Your 2027 calls, before a wheel turns</h1>
-<p>We've made our <a href="/news/2027-season-predictions/">ten predictions</a>. Now it's your turn. Pick an answer for each question, and save your card. In March we'll look back and see who was right, and once our free predictor league opens, your season calls will move over there.</p>
+<p>We've made our <a href="/news/2027-season-predictions/">ten predictions</a>. Now it's your turn. Pick an answer for each question and save your card. Then screenshot or share it, and come back to compare notes once the season gets going.</p>
 <p class="meta">Just for fun. Free, no prizes, no sign-up. For now your picks are saved only in this browser, on this device: nothing is sent to us.</p>
 <form id="poll">
 <fieldset><legend>1. Drivers' champion</legend><select name="champion" class="drivers" required></select></fieldset>
@@ -35,7 +35,7 @@ ig_image: /assets/cards/poll-2027-season-portrait.png
 <ol id="answers"></ol>
 <p><button id="copy" type="button">Copy to share</button> <button id="edit" type="button">Change my picks</button></p>
 </div>
-<p class="meta">The grid used here is the 2027 line-up as reported in our <a href="/guides/2027-f1-grid/">grid guide</a>. Fan results will be shared once the free predictor league is running.</p>
+<p class="meta">The grid used here is the 2027 line-up as reported in our <a href="/guides/2027-f1-grid/">grid guide</a>.</p>
 </div>
 <style>
 .poll fieldset{border:2px solid var(--ink);background:var(--paper2);box-shadow:4px 4px 0 var(--ink);margin:0 0 18px;padding:12px 16px 14px}
@@ -71,7 +71,7 @@ ig_image: /assets/cards/poll-2027-season-portrait.png
   });
   document.getElementById('edit').onclick = function () { card.hidden = true; f.hidden = false; };
   document.getElementById('copy').onclick = function () {
-    var t = 'My 2027 F1 calls (Paddock Whispers fan poll):\n' + [].map.call(document.querySelectorAll('#answers li'), function (li) { return '• ' + li.textContent; }).join('\n') + '\nhttps://paddockwhispers.com/poll/2027-season/';
+    var t = 'My 2027 F1 calls (Paddock Whispers GP fan poll):\n' + [].map.call(document.querySelectorAll('#answers li'), function (li) { return '• ' + li.textContent; }).join('\n') + '\nhttps://paddockwhispers.com/poll/2027-season/';
     var done = function () { document.getElementById('copy').textContent = 'Copied!'; };
     if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function () {});
   };
