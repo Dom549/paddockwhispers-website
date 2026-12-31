@@ -101,13 +101,13 @@ function copyDir(from, to) {
 
 /* ---------- page wrapper ---------- */
 function render(content, page) {
-  const title = page.seo_title || (page.url === '/' ? `${site.name}: ${site.tagline}` : `${page.title} | ${site.name}`);
+  const title = page.seo_title || (page.url === '/' ? `${site.name}: F1 news, views and gossip` : `${page.title} | ${site.name}`);
   const desc = page.description || page.summary || site.tagline;
   const img = base + (page.og_image || '/assets/share-default.png');
   const noindex = !site.launched || page.noindex;
   const ld = [];
   if (page.url === '/') {
-    ld.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: base + '/' });
+    ld.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, alternateName: site.short_name, url: base + '/' });
     ld.push({ '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: base + '/', logo: base + '/assets/icon-512.png', sameAs: Object.values(site.social || {}) });
   }
   // Breadcrumbs for articles, guides and race pages (Google: BreadcrumbList)

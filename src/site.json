@@ -1,8 +1,9 @@
 {
-  "name": "Paddock Whispers",
-  "tagline": "GP news, views and gossip",
+  "name": "Paddock Whispers GP",
+  "tagline": "Grand Prix news, views and gossip",
   "url": "https://paddockwhispers.com",
   "launched": true,
   "email": "",
-  "social": {}
+  "social": {},
+  "short_name": "Paddock Whispers"
 }

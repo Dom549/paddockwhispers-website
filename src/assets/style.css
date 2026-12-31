@@ -19,6 +19,7 @@ a{color:var(--ink);text-decoration-color:var(--hi);text-decoration-thickness:2px
 .brand .name{font:400 34px/1 Abril,Georgia,serif;letter-spacing:.2px;white-space:nowrap}
 .brand .psst{position:absolute;left:-4px;top:-2px;font:400 17px Marker,cursive;color:var(--green);transform:rotate(-9deg)}
 .brand .swash{display:block;height:9px;margin-top:2px}
+.brand .sub{display:block;margin-top:3px;font:600 11px/1.2 Inter,system-ui,sans-serif;letter-spacing:.3px;color:var(--green)}
 nav a{font-weight:700;text-decoration:none;margin-left:20px;font-size:15px;text-transform:uppercase;letter-spacing:.06em}
 nav a:hover{text-decoration:underline;text-decoration-color:var(--hi)}
 main.wrap{padding:36px 16px 56px}
