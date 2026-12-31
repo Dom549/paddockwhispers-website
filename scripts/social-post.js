@@ -19,7 +19,7 @@ const LOG = path.join(ROOT, 'src/data/social-posted.json');
 const SITE = 'https://paddockwhispers.com';
 const V = 'v25.0', G = `https://graph.facebook.com/${V}`;
 const { META_TOKEN, META_PAGE_ID = '1452954387910680', META_IG_ID = '17841474382798530' } = process.env;
-const args = process.argv.slice(2), DRY = args.includes('--dry') || !META_TOKEN, CHECK = args.includes('--check');
+const args = process.argv.slice(2), VERIFY = args.includes('--verify'), DRY = args.includes('--dry') || !META_TOKEN, CHECK = args.includes('--check');
 
 // UK wall-clock time -> UTC Date
 function ukToDate(s) {
@@ -60,6 +60,15 @@ async function post(e) {
   return (await api(`${META_IG_ID}/media_publish`, { creation_id: c.id })).id;
 }
 (async () => {
+  if (VERIFY) {
+    const out = { checked: new Date().toISOString() };
+    try { await getPageToken(); out.page_token = 'ok';
+      const pg = await api(META_PAGE_ID, { fields: 'name' }, 'GET'); out.page = pg.name;
+      const ig = await api(META_IG_ID, { fields: 'username' }, 'GET'); out.instagram = ig.username;
+    } catch (err) { out.error = err.message.replace(/access_token=[^&\s]+/g, ''); }
+    fs.writeFileSync(path.join(ROOT, 'docs/social/poster-status.json'), JSON.stringify(out, null, 1) + '\n');
+    console.log(out); return;
+  }
   const q = JSON.parse(fs.readFileSync(QUEUE, 'utf8')).items, log = JSON.parse(fs.readFileSync(LOG, 'utf8'));
   let bad = 0; for (const e of q) { const errs = validate(e); if (errs.length) { bad++; console.log(`✗ ${e.id}: ${errs.join(', ')}`); } }
   if (CHECK) { console.log(bad ? `${bad} problem(s)` : `Queue OK: ${q.length} items`); process.exit(bad ? 1 : 0); }
