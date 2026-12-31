@@ -6,7 +6,7 @@ Use the company's published route from shortlist.md. Attach `pitch-pack.pdf`. Fi
 
 Hi [team name, e.g. "the Fanatec partnerships team"],
 
-I'm Dominic, and I run Paddock Whispers (paddockwhispers.com), a new, independent UK fan site for F1 news, views and the odd rumour (always sourced and rated). We launch in [February] 2027, ahead of the first race in Bahrain on 14 March.
+I'm Dominic, and I run Paddock Whispers GP (paddockwhispers.com), a new, independent UK fan site for F1 news, views and the odd rumour (always sourced and rated). We launch in [February] 2027, ahead of the first race in Bahrain on 14 March.
 
 This season we're running the Paddock Whispers Predictor League: a free game where fans pick the podium for all 24 Grands Prix, with season, monthly and race tables and mini-leagues for mates to take each other on. It's free to enter, always.
 
@@ -22,5 +22,5 @@ The one-page summary is attached. Would you be open to a quick chat in [January]
 
 Thanks,
 Dominic Fahy
-Paddock Whispers · paddockwhispers.com · [hello@paddockwhispers.com]
-Paddock Whispers is an unofficial fan site and is not associated with Formula 1, the FIA or any team.
+Paddock Whispers GP · paddockwhispers.com · [hello@paddockwhispers.com]
+Paddock Whispers GP is an unofficial fan site and is not associated with Formula 1, the FIA or any team.

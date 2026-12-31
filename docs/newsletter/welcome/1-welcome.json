@@ -2,7 +2,7 @@
   "name": "welcome-1-hello",
   "edition": "welcome",
   "issue_date": "Email 1 of 4",
-  "subject": "psst... welcome to Paddock Whispers",
+  "subject": "psst... welcome to Paddock Whispers GP",
   "preheader": "What lands in your inbox, and your free 2027 wall planner.",
   "blocks": [
     { "type": "intro", "title": "Pull up a chair", "text": "Thanks for signing up. You're now on the list for two emails a week: the **Monday race recap** (the weekend's result, our ratings and what's next, all in UK time) and **Wednesday gossip** (the week's rumours, each with where it came from and how likely we think it is)." },

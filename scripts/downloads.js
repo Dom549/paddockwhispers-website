@@ -19,7 +19,7 @@ const BASE = `${FONTS}*{box-sizing:border-box}body{margin:0;background:#f3ecdc;c
 .k{font:18pt Marker;color:#1f4d36;transform:rotate(-3deg);display:inline-block}h1{font:400 34pt/1 Abril,Georgia,serif;margin:1mm 0 2mm}
 h1 span{background:linear-gradient(transparent 60%,rgba(255,106,19,.55) 60%,rgba(255,106,19,.55) 92%,transparent 92%)}
 .foot{font-size:7.5pt;color:#5a564c;border-top:2px solid #1b1a17;padding-top:2mm}`;
-const UNOFFICIAL = 'Paddock Whispers is an unofficial fan site. It is not associated in any way with the Formula 1 companies, the FIA, or any team or driver. F1, FORMULA ONE, FORMULA 1, GRAND PRIX and related marks are trade marks of Formula One Licensing B.V.';
+const UNOFFICIAL = 'Paddock Whispers GP is an unofficial fan site. It is not associated in any way with the Formula 1 companies, the FIA, or any team or driver. F1, FORMULA ONE, FORMULA 1, GRAND PRIX and related marks are trade marks of Formula One Licensing B.V.';
 const short = n => n.replace(' Grand Prix', '');
 const time = s => (s || 'TBC').replace(/^\w{3} /, '');
 

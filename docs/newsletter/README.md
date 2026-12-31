@@ -1,4 +1,4 @@
-# The Paddock Whispers email
+# The Paddock Whispers GP email
 
 Two editions a week, both made from the same template:
 - **Monday race recap**: the weekend's result, our ratings, the week's stories and what's next (in UK time). In the off-season it's a catch-up on the week.
@@ -36,12 +36,12 @@ For a race Monday, the `result` block takes its rows from the results engine fil
 ## The rules for every send (UK law and our own)
 - **Consent.** Only people who ticked the unticked sign-up box (or the Predictor League's separate newsletter box) get it. That's what UK rules on marketing emails (PECR) expect for people who aren't customers. Brevo keeps the record of when and where each person signed up.
 - **Unsubscribe in every email.** The footer uses Brevo's `{{ unsubscribe }}` tag, and `{{ mirror }}` for "view in your browser". Both are set in `src/data/newsletter.json`. Check they match Brevo's current tag names when the account is set up.
-- **Who it's from.** Sender name "Paddock Whispers", from hello@paddockwhispers.com once forwarding works. The footer has a slot for a sender postal address (Brevo and many inbox providers expect one; check Brevo's requirement at set-up). Fill in `sender_address` in `src/data/newsletter.json` (Dominic's choice; a business or virtual address keeps his home address private).
+- **Who it's from.** Sender name "Paddock Whispers GP", from hello@paddockwhispers.com once forwarding works. The footer has a slot for a sender postal address (Brevo and many inbox providers expect one; check Brevo's requirement at set-up). Fill in `sender_address` in `src/data/newsletter.json` (Dominic's choice; a business or virtual address keeps his home address private).
 - **Same house rules as the site.** Rumours are sourced, labelled and rated, quotes are linked, there's no gambling, nothing about private lives, and nothing that talks down to readers.
 - **Sponsored content** (for example, a Predictor League prize partner) is labelled "Sponsored" or "In partnership with".
 
 ## Switching on (needs Dominic)
-1. Create a Brevo account and a list called "Paddock Whispers newsletter". Turn on double opt-in (recommended: it proves the address is real and the person asked).
+1. Create a Brevo account and a list called "Paddock Whispers GP newsletter". Turn on double opt-in (recommended: it proves the address is real and the person asked).
 2. In Brevo, build a sign-up form for that list with an email field and a consent checkbox. Copy the form's action URL and field names into `src/data/newsletter.json` (`form_action`, `email_field`, `consent_field`).
 3. Update the privacy notice (`src/legal/privacy.html`) to cover the newsletter: what we collect (email address, sign-up date and source), why (to send the newsletter, with consent), who processes it (Brevo), how long we keep it, and how to unsubscribe. **The build refuses to show the sign-up box until the privacy notice mentions the newsletter**, and while it still says the site collects no personal information.
 4. Fill in `sender_address`, then set `signup_live` to `true`, run `node build.js` and push. The box appears at the end of every post and guide. Any other page can place it with `{{signup}}`.

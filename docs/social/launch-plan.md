@@ -4,7 +4,7 @@
 
 The site went live on 30 December 2026 (Dominic approved the launch that day). The six approved posts publish one a day from 30 December to 4 January. The queue item originally planned this around a 2 February launch, so the plan now starts on the first day after the launch, 31 December. The big February moments (Williams' launch on 8 February, Milan on 17 and 18 February) are at the end, under "Launch season".
 
-All posts go out from the Paddock Whispers brand accounts only: Facebook Page facebook.com/paddockwhispers and Instagram @paddockwhispersgp. There are no paid boosts. Facebook posts are link posts that show the link card (the article's `og_image`). Instagram posts use the portrait card (`ig_image`, 1080x1350) with "link in bio", and Reels use the MP4s in `docs/social/reels/`. Each caption goes out only once its article or guide is approved and live.
+All posts go out from the Paddock Whispers GP brand accounts only: Facebook Page facebook.com/paddockwhispers and Instagram @paddockwhispersgp. There are no paid boosts. Facebook posts are link posts that show the link card (the article's `og_image`). Instagram posts use the portrait card (`ig_image`, 1080x1350) with "link in bio", and Reels use the MP4s in `docs/social/reels/`. Each caption goes out only once its article or guide is approved and live.
 
 ## Decisions for Dominic
 1. **Approve the plan**, or tell me which days to change. Nothing is posted until you do.
@@ -37,7 +37,7 @@ Cards are in `src/assets/cards/`. Each has two files: `<name>.png` (1200x630, th
 
 ### Thursday 31 December: hello, and launch dates
 **Facebook, 12:30** (link: paddockwhispers.com)
-> psst... we're open. 👋 Paddock Whispers is a new home for GP news, views and gossip: short, sourced, and always clear about what's fact and what's rumour. New to F1 or been watching for decades, pull up a chair. Who are you backing for 2027?
+> psst... we're open. 👋 Paddock Whispers GP is a new home for Grand Prix news, views and gossip: short, sourced, and always clear about what's fact and what's rumour. New to F1 or been watching for decades, pull up a chair. Who are you backing for 2027?
 >
 > Unofficial fan site, not linked to F1 or any team.
 

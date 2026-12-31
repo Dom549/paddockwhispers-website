@@ -1,6 +1,6 @@
-# Paddock Whispers social starter pack
+# Paddock Whispers GP social starter pack
 
-Everything here is ready to use once Dominic has created the @paddockwhispers accounts. Nothing has been posted. Post only as the Paddock Whispers brand accounts, never a personal profile, and no paid boosts without Dominic's say-so. Captions go out only once the matching article is approved and live.
+Everything here is ready to use once Dominic has created the @paddockwhispers accounts. Nothing has been posted. Post only as the Paddock Whispers GP brand accounts, never a personal profile, and no paid boosts without Dominic's say-so. Captions go out only once the matching article is approved and live.
 
 ## Files
 - `profile-picture-512.png`: the PW icon (same as the site icon). Works as a round crop on both Instagram and Facebook.
@@ -17,7 +17,7 @@ Everything here is ready to use once Dominic has created the @paddockwhispers ac
 Link in bio: https://paddockwhispers.com
 
 **Facebook Page**
-- Name: Paddock Whispers
+- Name: Paddock Whispers GP
 - Category: News & media website
 - Short description (255 max):
 > GP news, views and gossip for fans old and new. Every rumour comes with its source and our honest likelihood rating. An unofficial fan site, not associated with Formula 1, the FIA or any team or driver.
@@ -28,7 +28,7 @@ Dates match the draft posts (placeholder launch fortnight, 11 to 22 January 2027
 
 ### Day 0 (launch day): hello
 **Facebook / Instagram**
-> psst... we're here. 👋 Paddock Whispers is a new home for GP news, views and gossip: short, sourced, and always clear about what's fact and what's rumour. New to F1 or been watching for decades, pull up a chair. Who are you backing for 2027?
+> psst... we're here. 👋 Paddock Whispers GP is a new home for Grand Prix news, views and gossip: short, sourced, and always clear about what's fact and what's rumour. New to F1 or been watching for decades, pull up a chair. Who are you backing for 2027?
 >
 > Unofficial fan site, not linked to F1 or any team.
 

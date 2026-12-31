@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds one Paddock Whispers email from an issue file, using docs/newsletter/template.html.
+// Builds one Paddock Whispers GP email from an issue file, using docs/newsletter/template.html.
 //
 //   node scripts/newsletter.js docs/newsletter/examples/wednesday-gossip.json [--out file.html]
 //   node scripts/newsletter.js --test        checks the examples build and the safety checks bite
@@ -42,7 +42,7 @@ const blocks = {
   dates: b => row(`${kicker(b.kicker || 'In the diary (UK time)')}${H(b.title)}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font:15px/1.4 Arial,Helvetica,sans-serif;">${b.rows.map(r => `<tr><td style="padding:7px 10px 7px 0;border-bottom:1px dashed #cfc4ab;white-space:nowrap;"><strong>${esc(r.when)}</strong></td><td style="padding:7px 0;border-bottom:1px dashed #cfc4ab;">${esc(r.what)}</td></tr>`).join('')}</table>${b.source ? small(rich(b.source)) : ''}${b.url ? button(b.button || 'Full calendar', b.url) : ''}`),
   links: b => row(`${kicker(b.kicker || 'Catch up')}${H(b.title)}${b.items.map(i => `<p style="margin:0 0 10px;font:15px/1.5 Arial,Helvetica,sans-serif;"><a href="${esc(abs(i.url))}" style="color:#1b1a17;font-weight:bold;">${esc(i.title)}</a>${i.text ? `<br><span style="color:#5a564c;">${esc(i.text)}</span>` : ''}</p>`).join('')}`),
   question: b => row(`<div style="background:#ebe2cd;border:2px solid #1b1a17;padding:16px 18px;">${kicker('Your turn')}${H(b.title, 21)}${P(rich(b.text))}</div>`),
-  signoff: b => row(`${P(rich(b.text))}<p style="margin:0;font:italic 18px Georgia,serif;color:#1f4d36;">${esc(b.name || 'The Paddock Whispers team')}</p>${small('<em>Rumours are not facts. We name our sources, rate how likely each rumour is, and update or correct when things change.</em>')}`),
+  signoff: b => row(`${P(rich(b.text))}<p style="margin:0;font:italic 18px Georgia,serif;color:#1f4d36;">${esc(b.name || 'The Paddock Whispers GP team')}</p>${small('<em>Rumours are not facts. We name our sources, rate how likely each rumour is, and update or correct when things change.</em>')}`),
 };
 
 function check(issue) {

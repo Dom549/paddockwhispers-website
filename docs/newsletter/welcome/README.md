@@ -4,7 +4,7 @@ Four emails for new subscribers, sent automatically by a Brevo automation once s
 
 | # | Send | Subject | Points to | Can't go out until |
 |---|---|---|---|---|
-| 1 | Straight after confirming | psst... welcome to Paddock Whispers | Free wall planner and race draw kit, house rules | The PDFs are copied to `src/assets/downloads/` (see `docs/downloads/README.md`) |
+| 1 | Straight after confirming | psst... welcome to Paddock Whispers GP | Free wall planner and race draw kit, house rules | The PDFs are copied to `src/assets/downloads/` (see `docs/downloads/README.md`) |
 | 2 | 2 days later | New to F1, or just rusty? Start here | Beginners, calendar, how to watch, rules and grid guides (all live) | Nothing |
 | 3 | 4 days later | Fancy beating your mates at F1? | Predictor League | **The league is open** (terms checked by a solicitor, switched on and approved). Until then, skip email 3 or point it at /predictions/ |
 | 4 | 7 days later | Could you have made that move into Turn 1? | Sim racing for beginners guide | Nothing. If affiliate links are added to that guide, add "(contains affiliate links)" by the link |
