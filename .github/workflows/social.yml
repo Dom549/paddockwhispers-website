@@ -1,0 +1,32 @@
+# Paddock Whispers GP: posts due items from src/data/social-queue.json to the Facebook Page and Instagram.
+# Does nothing until the META_TOKEN secret exists. Never boosts or pays for anything.
+name: Social posting
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: social, cancel-in-progress: false }
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Post anything due
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+        run: |
+          if [ -z "$META_TOKEN" ]; then echo "META_TOKEN not set yet; skipping."; exit 0; fi
+          node scripts/social-post.js
+      - name: Save the posted log
+        if: always()
+        run: |
+          if ! git diff --quiet src/data/social-posted.json; then
+            git config user.name "Paddock Whispers scheduler"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Social: log posted items [skip ci]" src/data/social-posted.json
+            git pull --rebase -q && git push
+          fi

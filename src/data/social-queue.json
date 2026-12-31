@@ -1,0 +1,199 @@
+{
+ "_note": "Times are UK time. The poster (scripts/social-post.js) posts each item once its time has passed, unless it has a 'hold' (remove the hold once rechecked). Posted items are logged in src/data/social-posted.json.",
+ "items": [
+  {
+   "id": "2027-01-01-fb",
+   "when": "2027-01-01T12:30",
+   "platform": "facebook",
+   "link": "https://paddockwhispers.com/news/2027-season-predictions/",
+   "text": "New year, new predictions. 🎆 Ten calls for 2027 that we'll probably regret by May: ten Sprints, one new driver and the second year of the new rules. Bold, mild and frankly silly. What's your boldest call for 2027?"
+  },
+  {
+   "id": "2027-01-01-ig",
+   "when": "2027-01-01T18:00",
+   "platform": "instagram",
+   "text": "Happy New Year! 🎆 10 calls for 2027, some bold, some mild, one we're absolutely certain about. Link in bio. Drop your boldest prediction below 👇\n#F1 #F12027 #F1Predictions",
+   "image": "/assets/cards/2027-01-15-2027-season-predictions-portrait.png"
+  },
+  {
+   "id": "2027-01-02-fb",
+   "when": "2027-01-02T12:00",
+   "platform": "facebook",
+   "link": "https://paddockwhispers.com/news/ten-sprints-2027/",
+   "text": "F1 goes from six Sprint weekends to ten in 2027, with first-ever Sprints in Bahrain, Australia, Japan, Monaco and Abu Dhabi. Here's where, when, and why it could decide the title. A Sprint in Monaco: genius or procession?"
+  },
+  {
+   "id": "2027-01-02-ig",
+   "when": "2027-01-02T18:30",
+   "platform": "instagram",
+   "text": "Ten Sprints in 2027 ⚡ Bahrain, Australia, Japan, Monaco and Abu Dhabi get their first one. Every Sprint time in UK time at the link in bio. A Sprint in Monaco: genius or procession? 👇\n#F1 #F1Sprint #F12027",
+   "reel": "/assets/social/reels/launch-ten-sprints-2027.mp4"
+  },
+  {
+   "id": "2027-01-03-fb",
+   "when": "2027-01-03T12:00",
+   "platform": "facebook",
+   "link": "https://paddockwhispers.com/news/five-dates-to-circle-2027/",
+   "text": "A 2am Sprint in Melbourne, a 4am finish in Las Vegas, and Silverstone's Sprint weekend. Five dates UK fans will want in the diary, with every time in UK time. Which one are you setting an alarm for?"
+  },
+  {
+   "id": "2027-01-03-ig",
+   "when": "2027-01-03T18:30",
+   "platform": "instagram",
+   "text": "Set your alarms ⏰ Four 2027 races start before 9am UK time, and Las Vegas is 4am on a Sunday. Every time at the link in bio. Which early start are you braving?\n#F1 #F12027",
+   "reel": "/assets/social/reels/launch-set-your-alarms.mp4"
+  },
+  {
+   "id": "2027-01-04-fb",
+   "when": "2027-01-04T12:30",
+   "platform": "facebook",
+   "link": "https://paddockwhispers.com/news/silly-season-column-1/",
+   "text": "The 2027 grid is settled, so naturally everyone's whispering about 2028. 👀 Our first Silly Season column: every rumour named with its source, labelled as a rumour, and rated for likelihood. What's the move you'd most like to see?",
+   "hold": "Recheck all five rumours in the column first"
+  },
+  {
+   "id": "2027-01-04-ig",
+   "when": "2027-01-04T19:00",
+   "platform": "instagram",
+   "text": "Silly Season, part one 🤫 The 2028 whispers have started. Every rumour sourced and rated (no made-up \"insiders\" here). Link in bio. What move would you love to see?\n#F1 #F1Gossip #SillySeason",
+   "image": "/assets/cards/2027-01-13-silly-season-column-1-portrait.png",
+   "hold": "Recheck all five rumours in the column first"
+  },
+  {
+   "id": "2027-01-05-fb",
+   "when": "2027-01-05T12:30",
+   "platform": "facebook",
+   "link": "https://paddockwhispers.com/news/meet-the-2027-grid/",
+   "text": "11 teams, 22 drivers, and only one new face: Rafa Câmara joins Haas. Here's who's driving where in 2027. Who's your pick for rookie of the year?",
+   "hold": "Check whether Mercedes has formally announced its drivers"
+  },
+  {
+   "id": "2027-01-05-ig",
+   "when": "2027-01-05T19:00",
+   "platform": "instagram",
+   "text": "Meet the 2027 grid 🏁 21 drivers stay put, one new face at Haas. Who's driving where: link in bio. Who are you supporting this year?\n#F1 #F12027 #F1Grid",
+   "image": "/assets/cards/2027-01-22-meet-the-2027-grid-portrait.png",
+   "hold": "Check whether Mercedes has formally announced its drivers"
+  },
+  {
+   "id": "2027-01-06-fb",
+   "when": "2027-01-06T12:30",
+   "platform": "facebook",
+   "link": "https://paddockwhispers.com/guides/how-to-watch-f1-uk-2027/",
+   "text": "Every session live, just the big ones, or free highlights? Here's how to watch F1 in the UK in 2027, what each option includes, and what it costs right now. How do you watch?",
+   "hold": "Recheck NOW and Sky prices and the free-to-air channel"
+  },
+  {
+   "id": "2027-01-06-ig",
+   "when": "2027-01-06T19:00",
+   "platform": "instagram",
+   "text": "How to watch F1 in the UK in 2027 📺 Sky, NOW, free-to-air and F1 TV Access, with prices. Link in bio. How do you watch?\n#F1 #F12027",
+   "image": "/assets/cards/guide-how-to-watch-f1-uk-2027-portrait.png",
+   "hold": "Recheck NOW and Sky prices and the free-to-air channel"
+  },
+  {
+   "id": "2027-01-07-fb",
+   "when": "2027-01-07T12:30",
+   "platform": "facebook",
+   "link": "https://paddockwhispers.com/guides/f1-for-beginners/",
+   "text": "New to F1? Pull up a chair. How a race weekend works, why tenth place gets one point, what a Sprint is and what the commentators mean by \"undercut\". Everything you need before Bahrain on 14 March. Who got you into F1?"
+  },
+  {
+   "id": "2027-01-07-ig",
+   "when": "2027-01-07T19:00",
+   "platform": "instagram",
+   "text": "New to F1? 👋 Race weekends, points, Sprints and the words you'll hear, all in one guide. Link in bio. Who got you into F1?\n#F1 #F1Beginners",
+   "image": "/assets/cards/guide-f1-for-beginners-portrait.png"
+  },
+  {
+   "id": "2027-01-08-fb",
+   "when": "2027-01-08T12:30",
+   "platform": "facebook",
+   "link": "https://paddockwhispers.com/guides/2027-f1-calendar/",
+   "text": "24 races, 10 Sprints and one 4am alarm in Las Vegas. Here's the whole 2027 season with every session in UK time (plus track and US times), so you can plan your Sundays and the odd Saturday at 2am. Which race are you circling first?"
+  },
+  {
+   "id": "2027-01-08-ig",
+   "when": "2027-01-08T19:00",
+   "platform": "instagram",
+   "text": "The 2027 calendar, in UK time 📅 24 races from Bahrain on 14 March to Abu Dhabi on 12 December. Link in bio. Which one are you circling first?\n#F1 #F1Calendar #F12027",
+   "image": "/assets/cards/guide-2027-calendar-portrait.png"
+  },
+  {
+   "id": "2027-01-09-fb",
+   "when": "2027-01-09T10:00",
+   "platform": "facebook",
+   "link": "https://paddockwhispers.com/guides/sim-racing-for-beginners/",
+   "text": "Ever wondered if you'd have made that move into Turn 1? A sim racing wheel is the cheapest way to find out without a crash bill. Here are the best-value set-ups at three budgets, and the one feature not to skimp on. Wheel or pad?",
+   "hold": "Recheck every price in the guide"
+  },
+  {
+   "id": "2027-01-09-ig",
+   "when": "2027-01-09T18:00",
+   "platform": "instagram",
+   "text": "Fancy a go yourself? 🎮 Best-value sim racing set-ups at three budgets. Link in bio. Wheel or pad?\n#SimRacing #F1",
+   "image": "/assets/cards/guide-sim-racing-beginners-portrait.png",
+   "hold": "Recheck every price in the guide"
+  },
+  {
+   "id": "2027-01-10-fb",
+   "when": "2027-01-10T12:00",
+   "platform": "facebook",
+   "link": "https://paddockwhispers.com/guides/2027-f1-car-launches/",
+   "text": "Williams goes first on 8 February, Ferrari, Alpine and a Red Bull party follow on the 17th, and all 11 teams take the stage in Milan on the 18th. Here's every 2027 launch date announced so far, and we'll keep it updated as the rest land. Which livery are you most curious about?",
+   "hold": "Update launch dates if any team has named one"
+  },
+  {
+   "id": "2027-01-10-ig",
+   "when": "2027-01-10T18:30",
+   "platform": "instagram",
+   "text": "The 2027 launch calendar, kept up to date 📅 Seven teams still to name a date. Link in bio. Which reveal are you waiting for?\n#F1 #F1Launch",
+   "image": "/assets/cards/guide-2027-car-launches-portrait.png",
+   "hold": "Update launch dates and the 'seven teams' count"
+  },
+  {
+   "id": "2027-01-11-fb",
+   "when": "2027-01-11T12:30",
+   "platform": "facebook",
+   "link": "https://paddockwhispers.com/guides/f1-rules-explained/",
+   "text": "Here's a cheat sheet for the rules that actually decide races: tyre colours, five-second penalties, track limits and Overtake Mode, which replaced DRS. Which rule would you scrap?",
+   "hold": "Check for 2027 rule changes"
+  },
+  {
+   "id": "2027-01-11-ig",
+   "when": "2027-01-11T19:00",
+   "platform": "instagram",
+   "text": "F1 rules explained 📋 Tyres, penalties, track limits and Overtake Mode, all in one place. Link in bio. Which rule would you scrap?\n#F1 #F1Rules",
+   "image": "/assets/cards/guide-f1-rules-explained-portrait.png",
+   "hold": "Check for 2027 rule changes"
+  },
+  {
+   "id": "2027-01-12-fb",
+   "when": "2027-01-12T12:30",
+   "platform": "facebook",
+   "link": "https://paddockwhispers.com/guides/f1-tyres-explained/",
+   "text": "Six dry compounds, two kinds of intermediate and a full wet. Here's how F1 tyres work in 2027, what the colours mean and why tyres built to wear more could mean fewer one-stop races. Soft, medium or hard: which would you start on?"
+  },
+  {
+   "id": "2027-01-12-ig",
+   "when": "2027-01-12T19:00",
+   "platform": "instagram",
+   "text": "F1 tyres explained 🛞 What the colours mean and why strategy decides races. Link in bio. Which compound would you start on?\n#F1 #F1Tyres",
+   "image": "/assets/cards/guide-f1-tyres-explained-portrait.png"
+  },
+  {
+   "id": "2027-01-13-fb",
+   "when": "2027-01-13T12:30",
+   "platform": "facebook",
+   "link": "https://paddockwhispers.com/guides/2027-f1-calendar/",
+   "text": "60 days until lights out in Bahrain (Sunday 14 March, 3pm UK). Testing starts on 24 February, and launch season on 8 February. Here's every 2027 session in UK time. Who's counting down?"
+  },
+  {
+   "id": "2027-01-13-ig",
+   "when": "2027-01-13T19:00",
+   "platform": "instagram",
+   "text": "60 days to go ⏳ Bahrain, Sunday 14 March, 3pm UK. Link in bio for the full calendar. Who's counting down?\n#F1 #F12027",
+   "image": "/assets/cards/social-60-days-to-bahrain-portrait.png"
+  }
+ ]
+}
