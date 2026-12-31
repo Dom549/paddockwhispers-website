@@ -1,0 +1,4 @@
+/assets/cards/*
+  Access-Control-Allow-Origin: *
+/assets/social/*
+  Access-Control-Allow-Origin: *
