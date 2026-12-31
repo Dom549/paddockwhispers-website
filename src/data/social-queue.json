@@ -2,6 +2,20 @@
  "_note": "Times are UK time. The poster (scripts/social-post.js) posts each item once its time has passed, unless it has a 'hold' (remove the hold once rechecked). Posted items are logged in src/data/social-posted.json.",
  "items": [
   {
+   "id": "2026-12-31-ig-open",
+   "when": "2026-12-31T17:00",
+   "platform": "instagram",
+   "text": "psst... we're open 👋 Grand Prix news, views and gossip, every rumour sourced and rated. Link in bio. Who are you backing for 2027?\n#F1 #F12027",
+   "image": "/assets/cards/social-launch-day-portrait.png"
+  },
+  {
+   "id": "2026-12-31-ig-reel",
+   "when": "2026-12-31T19:30",
+   "platform": "instagram",
+   "text": "Who unwraps what, and when 📅 Williams first on 8 February, then a big week in Milan. Full launch calendar at the link in bio. Which reveal are you waiting for?\n#F1 #F1Launch #F12027",
+   "reel": "/assets/social/reels/launch-car-launch-calendar.mp4"
+  },
+  {
    "id": "2027-01-01-fb",
    "when": "2027-01-01T12:30",
    "platform": "facebook",

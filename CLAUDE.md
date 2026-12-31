@@ -13,6 +13,11 @@ Paddock Whispers (paddockwhispers.com) is Dominic Fahy's unofficial F1 fan site:
 - The site is LIVE and indexable (`launched: true`, Dominic approved launch on 30 December 2026). Approved posts publish one a day.
 - Hosting: Cloudflare (Workers static assets, wrangler.jsonc), deploys on push to main.
 
+## Social posting (set up 31 December 2026)
+- Facebook and Instagram posts go out automatically from GitHub (.github/workflows/social.yml, every 30 minutes) using scripts/social-post.js and the queue in src/data/social-queue.json (UK times). Posted items are logged in src/data/social-posted.json.
+- Key: GitHub secret META_TOKEN, a never-expiring token for the Meta system user "PW Poster" (Paddock Whispers business portfolio) via the live app "Paddock Whispers GP Poster" (ID 1131523419940354). Page and Instagram content only; no ads access. Revoke in Business Settings > System users if ever needed.
+- Only add captions Dominic has approved. Items needing a recheck carry a "hold"; remove it once rechecked. Never boost.
+
 ## Working style (Dominic, 29 December 2026)
 - When a task is finished, immediately start the next one from the 100-day plan ("Paddock Whispers: first 100 days, 80/20 plan") without waiting to be asked. Keep going task after task, giving Dominic a one-line update as each finishes.
 - Stop and ask only at the approval gates below, or when something needs Dominic himself (a sign-in, an account he must create, a choice only he can make, spending money). While waiting on him, move on to the next task that doesn't depend on his answer.
