@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "note": "Update this file as teams announce dates, then rebuild. status: announced (a team or F1 has said it), unconfirmed (reported or partly announced), tbc (nothing announced). Keep every entry tied to a source in 'sources'.",
   "events": [
     { "date": "2027-02-08", "team": "Williams", "car": "Name TBC (reported as FW50)", "what": "Livery launch in London. The car then goes on show at a public exhibition in London, 11 to 28 February.", "status": "announced", "src": ["autosport", "gpblog", "grandepremio"] },
