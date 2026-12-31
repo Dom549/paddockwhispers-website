@@ -6,6 +6,8 @@ A run takes the first [todo] item (or an [in progress] item older than 60 minute
 The fanzine logo is final (approved by Dominic, 29 Dec 2026; no illustrator). All articles and guides are drafts (draft: true) until Dominic says "approved". Never use the phrase "plain English".
 
 ## Claude can do these without Dominic
+**Every run, first (backup for social posting):** run `gh api -X POST repos/Dom549/paddockwhispers-website/actions/workflows/social.yml/dispatches -f ref=main` so any due Facebook/Instagram post goes out even if GitHub's own 30-minute schedule is late. It never posts anything twice (src/data/social-posted.json).
+
 1. [done 2026-12-29: src/pages/guide-2027-calendar.html, src/data/races-2027.json, table styles, build check now covers pages] Guide: 2027 F1 calendar with UK start times (src/pages/guide-2027-calendar.html, draft). Only times published by F1 or a reliable source; mark any unconfirmed time "TBC".
 2. [done 2026-12-29: src/pages/guide-how-to-watch-f1-uk-2027.html] Guide: how to watch F1 in the UK in 2027 (TV and streaming options, what each includes, prices with sources and dates; draft).
 3. [done 2026-12-29: src/pages/guide-f1-for-beginners.html] Guide: F1 for beginners (how a race weekend works, points, Sprints, key terms; draft).
