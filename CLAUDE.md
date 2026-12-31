@@ -2,6 +2,9 @@
 
 Paddock Whispers (paddockwhispers.com) is Dominic Fahy's unofficial F1 fan site: news, views, chat and gossip, funded by ads, across the web, Instagram and Facebook. The plan lives in the Claude Doc "F1 news and gossip site: plan to become a leading income-generating player"; the project folder is Documents\Claude\Paddock Whispers on Dominic's PC.
 
+## Name (Dominic, 31 December 2026)
+- Use "Paddock Whispers GP" wherever the name stands alone (page titles, shares, social names, bios) so we're not confused with horse racing. The logo stays "Paddock Whispers" with the "Grand Prix news, views & gossip" line under it. Domain stays paddockwhispers.com.
+
 ## Build and publish
 - `node build.js` builds into _site/ (`--drafts` includes drafts). Fix anything it flags.
 - Articles: `src/posts/YYYY-MM-DD-slug.md` with front matter: title, summary, category (News, Views, Gossip, Explained, Ratings), og_image, draft.
