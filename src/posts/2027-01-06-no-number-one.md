@@ -5,7 +5,6 @@ category: News
 card_kicker: Numbers game
 og_image: /assets/cards/2027-01-06-no-number-one.png
 ig_image: /assets/cards/2027-01-06-no-number-one-portrait.png
-draft: true
 ---
 Here's a quirk for 2027: no car on the grid will carry number 1. The FIA's entry list, dated 18 December, shows two number changes from the end of 2026, and neither of them is the champion.
 

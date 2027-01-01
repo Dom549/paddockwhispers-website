@@ -5,7 +5,6 @@ category: News
 card_kicker: Driver news
 og_image: /assets/cards/2027-01-09-verstappen-nearly-quit.png
 ig_image: /assets/cards/2027-01-09-verstappen-nearly-quit-portrait.png
-draft: true
 ---
 It's easy to forget now, but early in 2026 Max Verstappen wasn't a fan of F1's new rules. In pre-season he called the new power units "anti-racing". Now he has revealed just how close he came to calling it a day.
 

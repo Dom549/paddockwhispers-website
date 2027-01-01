@@ -5,7 +5,6 @@ category: News
 card_kicker: Team news
 og_image: /assets/cards/2027-01-05-gucci-alpine-name.png
 ig_image: /assets/cards/2027-01-05-gucci-alpine-name-portrait.png
-draft: true
 ---
 Pink is out, Gucci is in. The FIA's entry list for 2027, dated 18 December, lists the team as the **Gucci Racing Alpine Formula One Team**, replacing BWT Alpine F1 Team. According to Grande Premio, that ends five seasons and 115 grands prix with BWT's name on the door.
 

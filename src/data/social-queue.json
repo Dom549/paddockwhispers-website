@@ -74,6 +74,13 @@
    "hold": "Recheck all five rumours in the column first"
   },
   {
+   "id": "2027-01-05-fb-news",
+   "when": "2027-01-05T08:30",
+   "platform": "facebook",
+   "link": "https://paddockwhispers.com/news/gucci-alpine-name/",
+   "text": "The FIA's 2027 entry list confirms Alpine's new name. Here's what the Gucci deal is, what changes, and when we'll see the new look."
+  },
+  {
    "id": "2027-01-05-fb",
    "when": "2027-01-05T12:30",
    "platform": "facebook",
@@ -88,6 +95,13 @@
    "text": "Meet the 2027 grid 🏁 21 drivers stay put, one new face at Haas. Who's driving where: link in bio. Who are you supporting this year?\n#F1 #F12027 #F1Grid",
    "image": "/assets/cards/2027-01-22-meet-the-2027-grid-portrait.png",
    "hold": "Check whether Mercedes has formally announced its drivers"
+  },
+  {
+   "id": "2027-01-06-fb-news",
+   "when": "2027-01-06T08:30",
+   "platform": "facebook",
+   "link": "https://paddockwhispers.com/news/no-number-one/",
+   "text": "The champion is keeping 12, Lando Norris is back on 4 and Rafa Câmara picked 50 for a very good reason. The FIA entry list explained."
   },
   {
    "id": "2027-01-06-fb",
@@ -106,6 +120,13 @@
    "hold": "Recheck NOW and Sky prices and the free-to-air channel"
   },
   {
+   "id": "2027-01-07-fb-news",
+   "when": "2027-01-07T08:30",
+   "platform": "facebook",
+   "link": "https://paddockwhispers.com/news/top-ten-votes-2026/",
+   "text": "The team principals and the drivers have both voted for their top ten of 2026. They agree on the top four, and then it gets interesting."
+  },
+  {
    "id": "2027-01-07-fb",
    "when": "2027-01-07T12:30",
    "platform": "facebook",
@@ -120,6 +141,13 @@
    "image": "/assets/cards/guide-f1-for-beginners-portrait.png"
   },
   {
+   "id": "2027-01-08-fb-news",
+   "when": "2027-01-08T08:30",
+   "platform": "facebook",
+   "link": "https://paddockwhispers.com/news/red-bull-2027-risk/",
+   "text": "After a slow start to the new rules and a strong finish, Laurent Mekies says the 2027 car will carry \"a large amount of risk\". What that means, and why it makes sense."
+  },
+  {
    "id": "2027-01-08-fb",
    "when": "2027-01-08T12:30",
    "platform": "facebook",
@@ -132,6 +160,13 @@
    "platform": "instagram",
    "text": "The 2027 calendar, in UK time 📅 24 races from Bahrain on 14 March to Abu Dhabi on 12 December. Link in bio. Which one are you circling first?\n#F1 #F1Calendar #F12027",
    "image": "/assets/cards/guide-2027-calendar-portrait.png"
+  },
+  {
+   "id": "2027-01-09-fb-news",
+   "when": "2027-01-09T08:30",
+   "platform": "facebook",
+   "link": "https://paddockwhispers.com/news/verstappen-nearly-quit/",
+   "text": "Max Verstappen says he seriously thought about walking away from F1 over the 2026 rules. What changed his mind, in his own words."
   },
   {
    "id": "2027-01-09-fb",
