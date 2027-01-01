@@ -4,6 +4,10 @@ name: Social posting
 on:
   schedule:
     - cron: '*/30 * * * *'
+    # extra runs just after the usual post times (UTC = UK time in winter)
+    - cron: '35 8,12 * * *'
+    - cron: '5 10,12,18,19 * * *'
+    - cron: '35 18 * * *'
   workflow_dispatch:
   push:
     paths: ['docs/social/verify-request']
