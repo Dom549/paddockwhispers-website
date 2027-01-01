@@ -41,7 +41,9 @@ function parseFrontMatter(text) {
   for (const line of m[1].split(/\r?\n/)) {
     const kv = line.match(/^([A-Za-z_]+)\s*:\s*(.*)$/);
     if (!kv) continue;
-    let v = kv[2].trim().replace(/^["'](.*)["']$/, '$1');
+    let v = kv[2].trim();
+    if (/^".*"$/.test(v)) v = v.slice(1, -1).replace(/\\"/g, '"');
+    else v = v.replace(/^'(.*)'$/, '$1');
     if (v === 'true') v = true; else if (v === 'false') v = false;
     data[kv[1]] = v;
   }
@@ -56,19 +58,29 @@ function inline(s) {
   return out;
 }
 
-// Small Markdown converter: headings, paragraphs, lists, quotes, bold, italic, links; raw HTML lines pass through.
+// Small Markdown converter: headings, paragraphs, lists, quotes, pipe tables, bold, italic, links; raw HTML lines pass through.
 function markdown(md) {
   const lines = md.replace(/\r\n/g, '\n').split('\n');
   const html = [];
-  let para = [], list = null, quote = [];
+  let para = [], list = null, quote = [], table = [];
   const flushPara = () => { if (para.length) { html.push(`<p>${inline(para.join(' '))}</p>`); para = []; } };
   const flushList = () => { if (list) { html.push(`<${list.type}>${list.items.map(i => `<li>${inline(i)}</li>`).join('')}</${list.type}>`); list = null; } };
   const flushQuote = () => { if (quote.length) { html.push(`<blockquote><p>${inline(quote.join(' '))}</p></blockquote>`); quote = []; } };
-  const flushAll = () => { flushPara(); flushList(); flushQuote(); };
+  const cells = l => l.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+  const flushTable = () => {
+    if (!table.length) return;
+    const rows = table.filter(l => !/^\|?\s*:?-{3,}/.test(l.trim()));
+    const [head, ...bodyRows] = rows;
+    html.push(`<div class="table-wrap"><table><thead><tr>${cells(head).map(c => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${bodyRows.map(r => `<tr>${cells(r).map(c => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+    table = [];
+  };
+  const flushAll = () => { flushPara(); flushList(); flushQuote(); flushTable(); };
   for (const raw of lines) {
     const line = raw.trimEnd();
     let m;
     if (!line.trim()) { flushAll(); continue; }
+    if (/^\s*\|.*\|\s*$/.test(line)) { flushPara(); flushList(); flushQuote(); table.push(line); continue; }
+    flushTable();
     if ((m = line.match(/^(#{2,4})\s+(.*)$/))) { flushAll(); const n = m[1].length; html.push(`<h${n}>${inline(m[2])}</h${n}>`); continue; }
     if ((m = line.match(/^\s*[-*]\s+(.*)$/))) { flushPara(); flushQuote(); if (!list || list.type !== 'ul') { flushList(); list = { type: 'ul', items: [] }; } list.items.push(m[1]); continue; }
     if ((m = line.match(/^\s*\d+[.)]\s+(.*)$/))) { flushPara(); flushQuote(); if (!list || list.type !== 'ol') { flushList(); list = { type: 'ol', items: [] }; } list.items.push(m[1]); continue; }
