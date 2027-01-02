@@ -23,6 +23,11 @@ Paddock Whispers (paddockwhispers.com) is Dominic Fahy's unofficial F1 fan site:
 - Stop and ask only at the approval gates below, or when something needs Dominic himself (a sign-in, an account he must create, a choice only he can make, spending money). While waiting on him, move on to the next task that doesn't depend on his answer.
 - Approval gates still apply: drafts and gossip columns need his "approved", launch needs his approval, nothing is posted publicly or paid for without his say-so.
 
+## Design (Dominic, 2 January 2027; brief: Claude Doc "Paddock Whispers GP: website design brief")
+- Never put highlighter bars, stripes or textures behind or across text: it reads as crossed out. Emphasis = colour, weight, size or an underline clearly below the letters.
+- Cards (scripts/og-card.js) use a colour per category: News paper, Gossip racing green, Views ink, Explained orange. No roughening filter on headlines.
+- Posts: honest headline, standfirst, reading time, "In this story" jump links (automatic from 3+ ## headings), short paragraphs, a table or list where it helps, one pull quote at most, sources at the end, a question for readers.
+
 ## Voice
 - Witty, warm and welcoming to new fans. Never use the phrase "plain English" or anything that talks down to readers. Cheeky, never cruel. No clickbait, no shouting.
 - UK spelling and UK start times.

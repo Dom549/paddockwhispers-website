@@ -23,6 +23,7 @@ const SMALL = { News: 'The real stories, short and sourced', Views: 'Opinions, n
 // Original motifs: simple ink-and-orange cartoons drawn in a 300x300 box. No logos, no real people, no cars from photos.
 const ink = '#1b1a17', hi = '#ff6a13', green = '#1f4d36', paper = '#f3ecdc';
 const S = `stroke="${ink}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"`;
+const THEME = { News: { bg: paper, fg: ink, k: green, sw: hi, u: '#8a8373' }, Gossip: { bg: green, fg: paper, k: hi, sw: hi, u: '#b9c9bd' }, Views: { bg: ink, fg: paper, k: hi, sw: hi, u: '#a39d8f' }, Explained: { bg: hi, fg: ink, k: ink, sw: ink, u: '#5c2a0a' }, Ratings: { bg: paper, fg: ink, k: green, sw: hi, u: '#8a8373' } };
 const MOTIFS = {
   // A megaphone with shout lines
   News: `<g transform="rotate(-12 150 150)"><path d="M70 125 L180 75 L180 225 L70 175 Z" fill="${hi}" ${S}/><rect x="40" y="122" width="34" height="56" rx="8" fill="${paper}" ${S}/><path d="M92 178 L108 232 L134 226 L124 188" fill="${paper}" ${S}/><path d="M205 110 L245 88 M210 150 L262 150 M205 190 L245 212" fill="none" ${S}/></g>`,
@@ -40,21 +41,24 @@ function page({ headline, kicker, small, category }, w, h) {
   const portrait = h > w;
   const len = headline.length;
   const size = portrait ? (len > 70 ? 88 : len > 45 ? 100 : 116) : (len > 70 ? 64 : len > 48 ? 72 : len > 32 ? 84 : 96);
-  const motif = MOTIFS[category] || MOTIFS.News;
+  const motif = MOTIFS[category] || MOTIFS.News; const t = THEME[category] || THEME.News;
+  let art = motif;
+  if (t.bg === ink || t.bg === green) art = art.split(`stroke="${ink}"`).join(`stroke="${paper}"`);
+  if (t.bg === hi) art = art.split(`fill="${hi}"`).join(`fill="${paper}"`);
   return `<html><head><style>@font-face{font-family:Abril;src:url(fonts/abril-fatface.woff2)}@font-face{font-family:Marker;src:url(fonts/permanent-marker.woff2)}@font-face{font-family:Inter;src:url(fonts/inter-700.woff2);font-weight:700}
-body{margin:0;width:${w}px;height:${h}px;background:${paper};position:relative;overflow:hidden;font-family:Inter}
-.k{position:absolute;left:${portrait ? 70 : 70}px;top:${portrait ? 90 : 58}px;font:${portrait ? 56 : 44}px Marker;color:${green};transform:rotate(-4deg);transform-origin:left}
-.h{position:absolute;left:70px;${portrait ? 'right:70px;top:600px' : 'width:790px;top:136px'};font:${size}px/1.06 Abril;color:${ink};filter:url(#rough)}
-.h span{background:linear-gradient(transparent 62%,rgba(255,106,19,.55) 62%,rgba(255,106,19,.55) 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+body{margin:0;width:${w}px;height:${h}px;background:${t.bg};position:relative;overflow:hidden;font-family:Inter}
+.k{position:absolute;left:${portrait ? 70 : 70}px;top:${portrait ? 90 : 58}px;font:${portrait ? 56 : 44}px Marker;color:${t.k};transform:rotate(-4deg);transform-origin:left}
+.h{position:absolute;left:70px;${portrait ? 'right:70px;top:600px' : 'width:790px;top:136px'};font:${size}px/1.08 Abril;color:${t.fg}}
+.h::after{content:'';display:block;width:${portrait ? 260 : 200}px;height:${portrait ? 16 : 13}px;margin-top:${portrait ? 26 : 20}px;background:${t.sw};border-radius:8px;transform:rotate(-1.5deg)}
 .m{position:absolute;${portrait ? 'right:90px;top:170px;width:380px;height:380px' : 'right:70px;top:120px;width:300px;height:300px'};filter:url(#rough)}
-.s{position:absolute;left:70px;bottom:${portrait ? 78 : 52}px;font-weight:700;font-size:${portrait ? 28 : 22}px;letter-spacing:.04em;color:#5d574b;max-width:${portrait ? 700 : 760}px}
-.b{position:absolute;right:56px;bottom:${portrait ? 60 : 40}px;background:${ink};color:${paper};font:${portrait ? 56 : 44}px Abril;padding:10px 22px;transform:rotate(-2deg)}
-.u{position:absolute;right:58px;top:${portrait ? 40 : 30}px;font-weight:700;font-size:${portrait ? 18 : 15}px;letter-spacing:.08em;color:#8a8373;text-transform:uppercase}
+.s{position:absolute;left:70px;bottom:${portrait ? 78 : 52}px;font-weight:700;font-size:${portrait ? 28 : 22}px;letter-spacing:.04em;color:${t.u};max-width:${portrait ? 700 : 760}px}
+.b{position:absolute;right:56px;bottom:${portrait ? 60 : 40}px;background:${t.fg};color:${t.bg};font:${portrait ? 56 : 44}px Abril;padding:10px 22px;transform:rotate(-2deg)}
+.u{position:absolute;right:58px;top:${portrait ? 40 : 30}px;font-weight:700;font-size:${portrait ? 18 : 15}px;letter-spacing:.08em;color:${t.u};text-transform:uppercase}
 .g{position:absolute;inset:0}</style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="11"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.09"/></feComponentTransfer></filter></defs></svg>
 <div class="u">paddockwhispers.com · unofficial fan site</div>
-<svg class="m" viewBox="0 0 300 300">${motif}</svg>
-<div class="k">${esc(kicker)}</div><div class="h"><span>${esc(headline)}</span></div><div class="s">${esc(small)}</div><div class="b">PW</div>
+<svg class="m" viewBox="0 0 300 300">${art}</svg>
+<div class="k">${esc(kicker)}</div><div class="h">${esc(headline)}</div><div class="s">${esc(small)}</div><div class="b">PW</div>
 <svg class="g" width="${w}" height="${h}"><rect width="${w}" height="${h}" filter="url(#grain)"/></svg></body></html>`;
 }
 

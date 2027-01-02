@@ -81,7 +81,7 @@ function markdown(md) {
     if (!line.trim()) { flushAll(); continue; }
     if (/^\s*\|.*\|\s*$/.test(line)) { flushPara(); flushList(); flushQuote(); table.push(line); continue; }
     flushTable();
-    if ((m = line.match(/^(#{2,4})\s+(.*)$/))) { flushAll(); const n = m[1].length; html.push(`<h${n}>${inline(m[2])}</h${n}>`); continue; }
+    if ((m = line.match(/^(#{2,4})\s+(.*)$/))) { flushAll(); const n = m[1].length; html.push(`<h${n} id="${slugify(m[2])}">${inline(m[2])}</h${n}>`); continue; }
     if ((m = line.match(/^\s*[-*]\s+(.*)$/))) { flushPara(); flushQuote(); if (!list || list.type !== 'ul') { flushList(); list = { type: 'ul', items: [] }; } list.items.push(m[1]); continue; }
     if ((m = line.match(/^\s*\d+[.)]\s+(.*)$/))) { flushPara(); flushQuote(); if (!list || list.type !== 'ol') { flushList(); list = { type: 'ol', items: [] }; } list.items.push(m[1]); continue; }
     if ((m = line.match(/^>\s?(.*)$/))) { flushPara(); flushList(); quote.push(m[1]); continue; }
@@ -91,6 +91,15 @@ function markdown(md) {
   }
   flushAll();
   return html.join('\n');
+}
+
+// Reading time and "In this story" jump links, built from the post's own ## headings.
+const readMins = body => Math.max(1, Math.round(body.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length / 220));
+const slugify = t => t.toLowerCase().replace(/&[a-z]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+function inThisStory(body) {
+  const hs = [...body.matchAll(/^##\s+(.+)$/gm)].map(m => m[1].trim()).filter(h => !/^sources?$/i.test(h));
+  if (hs.length < 3) return '';
+  return `<nav class="in-story" aria-label="In this story"><span class="in-story-label">In this story</span>${hs.map(h => `<a href="#${slugify(h)}">${inline(h)}</a>`).join('')}</nav>`;
 }
 
 const fmtDate = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -208,7 +217,7 @@ const LIVE = path.join(SRC, 'live');
 const liveFeed = p => { const f = path.join(LIVE, `${p.slug}.json`); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : { status: 'upcoming', updates: [] }; };
 for (const p of posts) if (p.live) { const feed = liveFeed(p); p.liveHtml = renderLive(p.slug, feed); p.liveText = (feed.updates || []).map(u => u.text).join('\n'); writeOut(`/live/${p.slug}.json`, JSON.stringify(feed)); }
 for (const p of posts) {
-  const content = `<article class="post"><p><a class="tag" href="${catUrl(p.category)}">${esc(p.category || 'News')}</a></p><h1>${esc(p.title)}</h1>${p.summary ? `<p class="standfirst">${esc(p.summary)}</p>` : ''}<p class="meta">By the Paddock Whispers team · <time datetime="${p.date}">${fmtDate(p.date)}</time></p>${p.og_image ? `<img class="hero" src="${p.og_image}" alt="">` : ''}${ads.slot('post_top')}${markdown(p.body)}${p.liveHtml || ''}${share(p)}${signupBox}</article>${nextRace}${ads.slot('post_bottom')}${related(p)}${relatedReading(guidesFor(null), 'Guides worth a look')}`;
+  const content = `<article class="post"><p><a class="tag" href="${catUrl(p.category)}">${esc(p.category || 'News')}</a></p><h1>${esc(p.title)}</h1>${p.summary ? `<p class="standfirst">${esc(p.summary)}</p>` : ''}<p class="meta">By the Paddock Whispers team · <time datetime="${p.date}">${fmtDate(p.date)}</time> · ${readMins(p.body)} min read</p>${inThisStory(p.body)}${ads.slot('post_top')}${markdown(p.body)}${p.liveHtml || ''}${share(p)}${signupBox}</article>${nextRace}${ads.slot('post_bottom')}${related(p)}${relatedReading(guidesFor(null), 'Guides worth a look')}`;
   writeOut(p.url, render(content, p));
 }
 
