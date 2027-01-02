@@ -12,7 +12,7 @@
 const fs = require('fs'), path = require('path');
 const OUT = path.join(__dirname, '..', 'docs/analytics');
 const SITE = 'https://paddockwhispers.com/';
-const { GSC_TOKEN, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, META_TOKEN } = process.env;
+const { GSC_TOKEN, CLOUDFLARE_API_TOKEN, META_TOKEN } = process.env; const CLOUDFLARE_ACCOUNT_ID = process.env.CLOUDFLARE_ACCOUNT_ID || '50e5e681a6f9feeda169472344c8729e';
 const day = d => d.toISOString().slice(0, 10);
 const ago = n => { const d = new Date(); d.setUTCDate(d.getUTCDate() - n); return day(d); };
 const today = day(new Date());
