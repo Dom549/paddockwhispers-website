@@ -72,7 +72,10 @@ async function post(e) {
   const q = JSON.parse(fs.readFileSync(QUEUE, 'utf8')).items, log = JSON.parse(fs.readFileSync(LOG, 'utf8'));
   let bad = 0; for (const e of q) { const errs = validate(e); if (errs.length) { bad++; console.log(`✗ ${e.id}: ${errs.join(', ')}`); } }
   if (CHECK) { console.log(bad ? `${bad} problem(s)` : `Queue OK: ${q.length} items`); process.exit(bad ? 1 : 0); }
-  const now = new Date(), due = q.filter(e => !log[e.id] && !e.hold && ukToDate(e.when) <= now && !validate(e).length);
+  const now = new Date(), STALE = 18 * 3600e3; let skipped = false;
+  for (const e of q) if (!log[e.id] && !e.hold && now - ukToDate(e.when) > STALE) { log[e.id] = { skipped: 'more than 18 hours late', at: now.toISOString() }; skipped = true; console.log(`- ${e.id} skipped (too late)`); }
+  if (skipped && !DRY) fs.writeFileSync(LOG, JSON.stringify(log, null, 1) + '\n');
+  const due = q.filter(e => !log[e.id] && !e.hold && ukToDate(e.when) <= now && !validate(e).length);
   const held = q.filter(e => !log[e.id] && e.hold && ukToDate(e.when) <= now);
   for (const e of held) console.log(`⏸ ${e.id} held: ${e.hold}`);
   if (!due.length) return console.log('Nothing due.');
