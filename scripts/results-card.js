@@ -27,8 +27,8 @@ function html(stored, session, w, h) {
 body{margin:0;width:${w}px;height:${h}px;background:#f3ecdc;position:relative;overflow:hidden;font-family:Inter;font-weight:700;color:#1b1a17}
 .k{position:absolute;left:60px;top:${portrait ? 70 : 40}px;font:${portrait ? 50 : 38}px Marker;color:#1f4d36;transform:rotate(-4deg)}
 .h{position:absolute;left:60px;right:60px;top:${portrait ? 150 : 100}px;font:${portrait ? 74 : 58}px/1.02 Abril}
-.h span{background:linear-gradient(transparent 62%,rgba(255,106,19,.55) 62%,rgba(255,106,19,.55) 92%,transparent 92%)}
-ol{position:absolute;left:60px;right:60px;top:${portrait ? 330 : 190}px;margin:0;padding:0;list-style:none;${portrait ? '' : 'columns:2;column-gap:40px;'}}
+.h::after{content:'';display:block;width:${portrait ? 240 : 180}px;height:${portrait ? 14 : 11}px;margin-top:${portrait ? 18 : 12}px;background:#ff6a13;border-radius:7px;transform:rotate(-1.5deg)}
+ol{position:absolute;left:60px;right:60px;top:${portrait ? 330 : 202}px;margin:0;padding:0;list-style:none;${portrait ? '' : 'columns:2;column-gap:40px;'}}
 li{display:flex;gap:14px;align-items:baseline;font-size:${fs1}px;line-height:${portrait ? 1.95 : 1.62};border-bottom:2px dashed rgba(27,26,23,.25);break-inside:avoid}
 li b{font:${fs1 + 6}px Abril;min-width:1.6em}li:first-child b{color:#ff6a13}
 .d{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.t{font-size:.62em;color:#5d574b;white-space:nowrap}.x{font-size:.62em;color:#5d574b;min-width:${portrait ? 7 : 5}em;text-align:right}
@@ -36,7 +36,7 @@ li b{font:${fs1 + 6}px Abril;min-width:1.6em}li:first-child b{color:#ff6a13}
 .b{position:absolute;right:50px;bottom:${portrait ? 46 : 26}px;background:#1b1a17;color:#f3ecdc;font:${portrait ? 54 : 40}px Abril;padding:8px 20px;transform:rotate(-2deg)}
 .g{position:absolute;inset:0}</style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="11"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.09"/></feComponentTransfer></filter></defs></svg>
-<div class="k">${esc(SESSIONS[session].label)} result</div><div class="h"><span>${esc(stored.name)} ${stored.season}</span></div>
+<div class="k">${esc(SESSIONS[session].label)} result</div><div class="h">${esc(stored.name)} ${stored.season}</div>
 <ol>${list}</ol>
 <div class="s">Provisional result. Data: Jolpica F1 API (unofficial). paddockwhispers.com: unofficial fan site.</div><div class="b">PW</div>
 <svg class="g" width="${w}" height="${h}"><rect width="${w}" height="${h}" filter="url(#grain)"/></svg></body></html>`;

@@ -17,7 +17,7 @@ const font = (n, f, w = 400) => `@font-face{font-family:${n};src:url(file://${pa
 const FONTS = font('Abril', 'abril-fatface.woff2') + font('Marker', 'permanent-marker.woff2') + font('Inter', 'inter-400.woff2') + font('Inter', 'inter-700.woff2', 700);
 const BASE = `${FONTS}*{box-sizing:border-box}body{margin:0;background:#f3ecdc;color:#1b1a17;font:10pt/1.35 Inter,Arial,sans-serif}
 .k{font:18pt Marker;color:#1f4d36;transform:rotate(-3deg);display:inline-block}h1{font:400 34pt/1 Abril,Georgia,serif;margin:1mm 0 2mm}
-h1 span{background:linear-gradient(transparent 60%,rgba(255,106,19,.55) 60%,rgba(255,106,19,.55) 92%,transparent 92%)}
+h1::after{content:'';display:block;width:42mm;height:2.2mm;margin-top:2.5mm;background:#ff6a13;border-radius:1.1mm;transform:rotate(-1deg)}
 .foot{font-size:7.5pt;color:#5a564c;border-top:2px solid #1b1a17;padding-top:2mm}`;
 const UNOFFICIAL = 'Paddock Whispers GP is an unofficial fan site. It is not associated in any way with the Formula 1 companies, the FIA, or any team or driver. F1, FORMULA ONE, FORMULA 1, GRAND PRIX and related marks are trade marks of Formula One Licensing B.V.';
 const short = n => n.replace(' Grand Prix', '');
@@ -36,7 +36,7 @@ function planner() {
 .c.s{border-top:7px solid #ff6a13}.rd{position:absolute;right:3mm;top:1mm;font:400 22pt Abril;color:#1b1a1733}
 .nm{font:400 15pt/1.05 Abril,Georgia,serif;margin:0 9mm 1.5mm 0}.row{font-size:10pt}.row b{display:inline-block;width:13mm}
 .win{margin-top:auto;font-size:9pt;color:#5a564c}</style></head><body>
-<div class="top"><div><span class="k">psst... stick this on the fridge</span><h1><span>The 2027 season, in UK time</span></h1>
+<div class="top"><div><span class="k">psst... stick this on the fridge</span><h1>The 2027 season, in UK time</h1>
 <div>24 rounds · 10 Sprints · testing in Bahrain 24 to 27 February</div></div>
 <div class="key"><span></span>Sprint weekend<br>All times UK (GMT, or BST from 28 March to 31 October)<br><b>paddockwhispers.com</b></div></div>
 <div class="g">${cells}</div>
@@ -61,7 +61,7 @@ ol{margin:0 0 3mm;padding-left:6mm}li{margin-bottom:1mm}
 table{border-collapse:collapse;width:100%;font-size:9.5pt}td,th{border:1px solid #1b1a17;padding:1.4mm 2mm;text-align:left}th{background:#1b1a17;color:#f3ecdc}
 td:last-child{width:45mm}.track td:nth-child(4),.track td:nth-child(5){width:38mm}.foot{margin-top:auto}
 .note{background:#1b1a17;color:#f3ecdc;padding:3mm 4mm;font-size:9.5pt}.note b{color:#ff6a13}</style></head><body>
-<div class="p"><span class="k">psst... the office is talking about F1</span><h1><span>The 2027 race draw kit</span></h1>
+<div class="p"><span class="k">psst... the office is talking about F1</span><h1>The 2027 race draw kit</h1>
 <p class="lede">Everyone pulls a driver out of a hat. Whoever drew the best driver wins the season, and the glory.</p>
 <div class="note"><b>Bragging rights only.</b> This kit is made for fun, with no money involved. The prize is being insufferable at the coffee machine until December.</div>
 <h2>How it works</h2><ol><li>Cut out the 22 driver slips below and on the next page, fold them and put them in a hat (or a mug, or a bike helmet).</li>

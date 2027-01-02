@@ -55,8 +55,8 @@ function html(spec) {
 *{box-sizing:border-box}body{margin:0;width:${W}px;height:${H}px;background:#f3ecdc;position:relative;overflow:hidden;font-family:Inter;font-weight:700;color:#1b1a17}
 #k{position:absolute;left:80px;top:170px;font:64px Marker;color:#1f4d36;transform-origin:left}
 #t{position:absolute;left:80px;right:80px;top:260px;font:104px/1.02 Abril}
-#t span{background:linear-gradient(transparent 62%,rgba(255,106,19,.55) 62%,rgba(255,106,19,.55) 92%,transparent 92%)}
-#list{position:absolute;left:80px;right:80px;top:510px;margin:0;padding:0;list-style:none}
+#t::after{content:'';display:block;width:260px;height:14px;margin-top:14px;background:#ff6a13;border-radius:7px;transform:rotate(-1.5deg)}
+#list{position:absolute;left:80px;right:80px;top:522px;margin:0;padding:0;list-style:none}
 #list li{display:flex;align-items:baseline;gap:22px;font-size:40px;line-height:1;padding:8px 0;border-bottom:3px dashed rgba(27,26,23,.25)}
 #list b{font:52px Abril;min-width:1.5em}#list li:first-child b{color:#ff6a13}
 .m{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.s{display:block;font-size:22px;color:#5d574b;margin-top:6px}
@@ -67,11 +67,11 @@ function html(spec) {
 #end{position:absolute;inset:0;background:#f3ecdc;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0}
 #end .p{font:80px Marker;color:#1f4d36;transform:rotate(-8deg);margin:0 0 -10px -420px}
 #end .n{font:150px/1 Abril;text-align:center}
-#end .l{width:760px;height:18px;background:#ff6a13;border-radius:9px;margin:18px 0 40px;transform:rotate(-1deg)}
+#end .l{width:760px;height:18px;background:#ff6a13;border-radius:9px;margin:46px 0 40px;transform:rotate(-1deg)}
 #end .u{font-size:46px;letter-spacing:.02em}#end .o{font-size:26px;color:#5d574b;margin-top:22px}
 .g{position:absolute;inset:0;pointer-events:none}</style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="11"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.09"/></feComponentTransfer></filter></defs></svg>
-<div id="k">${esc(spec.kicker)}</div><div id="t"><span>${esc(spec.title)}</span></div>
+<div id="k">${esc(spec.kicker)}</div><div id="t">${esc(spec.title)}</div>
 <ol id="list">${rows.map(r => `<li><b>${esc(r.pos)}</b><span class="m">${esc(r.main)}<span class="s">${esc(r.sub)}</span></span><span class="v">${esc(r.value)}</span></li>`).join('')}</ol>
 <div id="small">${esc(spec.small || '')}</div>
 <div id="cap"><span></span></div>

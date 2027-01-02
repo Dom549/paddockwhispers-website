@@ -6,8 +6,8 @@ const cover = (w, h, s) => `<html><head><style>@font-face{font-family:Abril;src:
 <rect width="${w}" height="${h}" fill="#f3ecdc"/>
 <g transform="translate(${w / 2} ${h / 2}) scale(${s})">
 <text x="-560" y="-105" font-family="Marker" font-size="56" fill="#1f4d36" transform="rotate(-9 -500 -125)">psst...</text>
-<g filter="url(#rough)"><text x="0" y="40" text-anchor="middle" font-family="Abril" font-size="140" fill="#1b1a17">Paddock Whispers</text>
-<path d="M-520 80 C-200 105,250 62,520 84" stroke="#ff6a13" stroke-width="14" fill="none" stroke-linecap="round"/></g>
+<text x="0" y="40" text-anchor="middle" font-family="Abril" font-size="140" fill="#1b1a17">Paddock Whispers</text>
+<path d="M-300 100 C-100 110,120 92,300 102" stroke="#ff6a13" stroke-width="10" fill="none" stroke-linecap="round"/>
 <text x="0" y="150" text-anchor="middle" font-family="Inter" font-weight="700" font-size="28" letter-spacing="9" fill="#1b1a17">GP NEWS · VIEWS · GOSSIP</text></g>
 <text x="${w - 30}" y="${h - 24}" text-anchor="end" font-family="Inter" font-weight="700" font-size="${Math.round(16 * s * 1.4)}" fill="#5d574b">An unofficial fan site</text>
 <rect width="${w}" height="${h}" filter="url(#grain)"/></svg></body></html>`;
