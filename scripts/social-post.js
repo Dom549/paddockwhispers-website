@@ -80,7 +80,8 @@ async function post(e) {
   for (const e of held) console.log(`⏸ ${e.id} held: ${e.hold}`);
   if (!due.length) return console.log('Nothing due.');
   if (DRY) { for (const e of due) console.log(`would post ${e.id} (${e.platform})`); return; }
-  await getPageToken(); let changed = false;
+  try { await getPageToken(); } catch (err) { console.log(`Meta access unavailable (${err.message}); posting manually until it is restored.`); return; }
+  let changed = false;
   for (const e of due) {
     try { const id = await post(e); log[e.id] = { id, at: new Date().toISOString() }; changed = true; console.log(`✓ ${e.id} -> ${id}`); }
     catch (err) { console.log(`✗ ${e.id}: ${err.message}`); process.exitCode = 1; }

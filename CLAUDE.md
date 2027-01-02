@@ -16,6 +16,7 @@ Paddock Whispers (paddockwhispers.com) is Dominic Fahy's unofficial F1 fan site:
 ## Social posting (set up 31 December 2026)
 - Facebook and Instagram posts go out automatically from GitHub (.github/workflows/social.yml, every 30 minutes) using scripts/social-post.js and the queue in src/data/social-queue.json (UK times). Posted items are logged in src/data/social-posted.json.
 - Key: GitHub secret META_TOKEN, a never-expiring token for the Meta system user "PW Poster" (Paddock Whispers business portfolio) via the live app "Paddock Whispers GP Poster" (ID 1131523419940354). Page and Instagram content only; no ads access. Revoke in Business Settings > System users if ever needed.
+- PAUSED since 2 Jan 2027: Meta blocked the app until Dominic's developer profile is confirmed (code goes to an old number). Dominic chose to stay manual: the daily "manual social posting" scheduled task posts Facebook from the browser pane on his PC and drops Instagram files + captions in Documents\Claude\Paddock Whispers\06 Social\Instagram; log each in src/data/social-posted.json. The workflow exits quietly while blocked.
 - Only add captions Dominic has approved. Items needing a recheck carry a "hold"; remove it once rechecked. Never boost.
 
 ## Working style (Dominic, 29 December 2026)
